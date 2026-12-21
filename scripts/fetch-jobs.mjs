@@ -49,7 +49,12 @@ const BOARD_EMAIL_BLOCKLIST = [
   "sentry.io",
   "wixpress.com",
   "schema.org",
+  "tinyboards.co",
+  "anonymous.com",
 ];
+
+const BLOCKED_EMAIL_LOCAL = /^(noreply|no-reply|privacy|support|abuse|dmca|webmaster)$/i;
+const BOARD_PHONE_DIGITS = new Set(["2348139859999", "2348097202945", "08139859999", "08097202945"]);
 
 const ENTRY_TITLE_RE =
   /\b(intern(?:ship)?|graduate(?:\s+trainee)?|trainee|junior|jr\.?|assistant|coordinator|associate|apprentice|entry[-\s]?level|fresher|fresh\s+graduate|nysc|no\s+experience|will\s+train|customer\s+support|customer\s+service|resolution\s+officer|virtual\s+assistant|admin(?:istrative)?\s+assistant|social\s+media|content\s+(?:writer|assistant)|marketing\s+assistant|data\s+entry|community\s+moderator|research\s+assistant|sales\s+representative|appointment\s+setting|phone\s+sales|cold\s+caller|sdr|bdr|operations\s+associate|support\s+specialist|chat\s+support|customer\s+relations)\b/i;
@@ -261,41 +266,129 @@ function normalizeNgPhone(value) {
   return "";
 }
 
-function extractContacts(text) {
+function decodeCloudflareEmail(hex) {
+  const value = String(hex || "").trim();
+  if (!/^[0-9a-f]+$/i.test(value) || value.length < 4) return "";
+  const key = parseInt(value.slice(0, 2), 16);
+  let email = "";
+  for (let i = 2; i < value.length; i += 2) {
+    email += String.fromCharCode(parseInt(value.slice(i, i + 2), 16) ^ key);
+  }
+  return email;
+}
+
+function decodeContactHtml(raw) {
+  let html = String(raw || "");
+  html = html.replace(
+    /<(?:span|a)[^>]*(?:data-cfemail=["']([0-9a-f]+)["']|href=["'][^"']*email-protection#([0-9a-f]+))[^>]*>[\s\S]*?<\/(?:span|a)>/gi,
+    (_, hexA, hexB) => decodeCloudflareEmail(hexA || hexB)
+  );
+  html = html.replace(/data-cfemail=["']([0-9a-f]+)["']/gi, (_, hex) => decodeCloudflareEmail(hex));
+  html = html.replace(/\/cdn-cgi\/l\/email-protection#([0-9a-f]+)/gi, (_, hex) => decodeCloudflareEmail(hex));
+  html = decodeEntities(html)
+    .replace(/&#0*64;|&#x0*40;|&commat;/gi, "@")
+    .replace(/\[at\]|\(at\)/gi, "@")
+    .replace(/\[dot\]|\(dot\)/gi, ".");
+  return html;
+}
+
+function isBlockedEmail(email) {
+  const value = String(email || "").toLowerCase();
+  const [local, domain] = value.split("@");
+  if (!local || !domain) return true;
+  if (/\.(png|jpe?g|gif|webp|svg|css|js)$/i.test(domain) || /\.(png|jpe?g|gif|webp|svg)$/i.test(value)) {
+    return true;
+  }
+  if (BLOCKED_EMAIL_LOCAL.test(local)) return true;
+  return BOARD_EMAIL_BLOCKLIST.some(
+    (blocked) => domain === blocked || domain.endsWith(`.${blocked}`)
+  );
+}
+
+function extractApplySubject(text) {
   const source = String(text || "");
-  const emails = [
-    ...new Set(
-      (source.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || [])
-        .map((email) => email.replace(/[.,;:]+$/, "").toLowerCase())
-        .filter((email) => {
-          const domain = email.split("@")[1] || "";
-          return !BOARD_EMAIL_BLOCKLIST.some(
-            (blocked) => domain === blocked || domain.endsWith(`.${blocked}`)
-          );
-        })
-    ),
+  const patterns = [
+    /using\s+[“"']([^“"']{2,80})[”"']\s+as the subject/i,
+    /subject(?:\s+line)?\s*[:\-]\s*[“"']?([^“"'\n.]{2,80})/i,
+    /with\s+(?:the\s+)?subject\s+[“"']([^“"']{2,80})[”"']/i,
   ];
+  for (const pattern of patterns) {
+    const match = source.match(pattern);
+    if (match) return collapse(decodeEntities(match[1]));
+  }
+  return "";
+}
+
+function looksLikeSalary(value) {
+  const text = collapse(decodeEntities(value || ""));
+  if (!text || text.length > 48) return false;
+  if (/[{}<>]|salary benchmarks|location_id|publicised/i.test(text)) return false;
+  return /(?:₦|N|NGN|USD|\$)\s*\d|\d[\d,]*\s*(?:\/\s*)?(?:month|monthly|year|hour)/i.test(text);
+}
+
+function extractSalaryHint(text) {
+  const match = String(text || "").match(
+    /Salary\s*[:\-]?\s*((?:₦|N|NGN|USD|\$)?\s*\d[\d,]*(?:\s*[–-]\s*(?:₦|N|NGN|USD|\$)?\s*\d[\d,]*)?\s*(?:\/\s*)?(?:month|monthly|year|hour)?)/i
+  );
+  const value = match ? collapse(decodeEntities(match[1])) : "";
+  return looksLikeSalary(value) ? value : "";
+}
+
+function extractClosingDate(text) {
+  const match = String(text || "").match(
+    /(?:application\s+)?closing date\s*[:\-]?\s*([0-9]{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s*,?\s*[0-9]{4}|[0-9]{1,2}[\/\-.][0-9]{1,2}[\/\-.][0-9]{2,4})/i
+  );
+  return match ? collapse(match[1]) : "";
+}
+
+function extractContacts(raw) {
+  const decoded = decodeContactHtml(raw);
+  const withoutScripts = decoded
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ");
+  const text = `${withoutScripts}\n${stripHtml(withoutScripts)}`;
+
+  const emails = new Set();
+  for (const match of withoutScripts.matchAll(/mailto:([^"'?\s>]+)/gi)) {
+    emails.add(decodeURIComponent(match[1]).replace(/[.,;:]+$/, "").toLowerCase());
+  }
+  for (const match of text.matchAll(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)) {
+    emails.add(match[0].replace(/[.,;:]+$/, "").toLowerCase());
+  }
 
   const phones = new Set();
   const whatsapp = new Set();
-  const waLinks = source.match(
-    /(?:https?:\/\/)?(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=)\+?\d{10,15}/gi
-  );
-  for (const link of waLinks || []) {
-    const digits = link.replace(/\D/g, "");
-    if (digits) whatsapp.add(normalizeNgPhone(digits) || `+${digits}`);
+  for (const match of withoutScripts.matchAll(
+    /(?:https?:\/\/)?(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=)(\+?\d{10,15})/gi
+  )) {
+    const digits = match[1].replace(/\D/g, "");
+    if (digits && !BOARD_PHONE_DIGITS.has(digits)) {
+      whatsapp.add(normalizeNgPhone(digits) || `+${digits}`);
+    }
   }
-  const phoneMatches = source.match(
-    /(?:\+?234|0)(?:70|80|81|90|91)\d{8}\b|\+234[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}/g
-  );
-  for (const raw of phoneMatches || []) {
-    const normalized = normalizeNgPhone(raw);
+  for (const match of withoutScripts.matchAll(/tel:([+\d\s()-]{8,20})/gi)) {
+    const normalized = normalizeNgPhone(match[1]) || match[1].replace(/[^\d+]/g, "");
     if (normalized) phones.add(normalized);
   }
-  if (/\bwhats?app\b/i.test(source)) {
+  const phoneMatches = text.match(
+    /(?:\+?234|0)(?:70|80|81|90|91)[\s-]?\d{3}[\s-]?\d{4}\b|\+234[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}/g
+  );
+  for (const rawPhone of phoneMatches || []) {
+    const digits = rawPhone.replace(/\D/g, "");
+    if (BOARD_PHONE_DIGITS.has(digits) || BOARD_PHONE_DIGITS.has(rawPhone.replace(/\D/g, ""))) continue;
+    const normalized = normalizeNgPhone(rawPhone);
+    if (normalized) phones.add(normalized);
+  }
+  if (/\bwhats?app\b/i.test(text)) {
     for (const phone of phones) whatsapp.add(phone);
   }
-  return { emails, phones: [...phones], whatsapp: [...whatsapp] };
+
+  return {
+    emails: [...emails].filter((email) => !isBlockedEmail(email)),
+    phones: [...phones].filter((phone) => !BOARD_PHONE_DIGITS.has(String(phone).replace(/\D/g, ""))),
+    whatsapp: [...whatsapp].filter((phone) => !BOARD_PHONE_DIGITS.has(String(phone).replace(/\D/g, ""))),
+    applySubject: extractApplySubject(text),
+  };
 }
 
 function hasSeniorTitle(title) {
@@ -542,8 +635,12 @@ function cleanCompanyUrl(value) {
   }
 }
 
+function readableText(raw) {
+  return collapse(stripHtml(decodeContactHtml(raw)));
+}
+
 function normalizeJob(raw) {
-  const descriptionText = collapse(stripHtml(raw.description || raw.descriptionText || ""));
+  const descriptionText = readableText(raw.description || raw.descriptionText || raw.contactHtml || "");
   const job = {
     ...raw,
     title: collapse(decodeEntities(raw.title || "")),
@@ -558,7 +655,23 @@ function normalizeJob(raw) {
   if (!locationScope) return null;
   if (!isEntryLevel(job)) return null;
 
-  const contacts = extractContacts(`${job.descriptionText}\n${raw.contactText || ""}`);
+  const rawContactSource = `${raw.contactHtml || ""}\n${raw.description || ""}\n${raw.contactText || ""}`;
+  const extracted = extractContacts(rawContactSource);
+  const contacts = {
+    emails: extracted.emails,
+    phones: extracted.phones,
+    whatsapp: extracted.whatsapp,
+  };
+  const applySubject = raw.applySubject || extracted.applySubject || "";
+  const existingSalary = collapse(decodeEntities(job.salary || ""));
+  const salary =
+    existingSalary &&
+    /\d/.test(existingSalary) &&
+    existingSalary.length <= 60 &&
+    !/[{}<>]|benchmarks|location_id|publicised/i.test(existingSalary)
+      ? existingSalary
+      : extractSalaryHint(rawContactSource) || "";
+  const closingDate = raw.closingDate || extractClosingDate(rawContactSource) || "";
   const postedAt = parseDate(job.postedAt) || new Date().toISOString();
 
   return {
@@ -573,7 +686,9 @@ function normalizeJob(raw) {
     sourceId: job.source,
     url: job.url,
     companyUrl: cleanCompanyUrl(job.companyUrl),
-    salary: job.salary || "",
+    salary,
+    closingDate,
+    applySubject,
     description: job.descriptionText,
     excerpt: job.descriptionText.slice(0, 280),
     contacts,
@@ -988,8 +1103,11 @@ async function fetchMyJobMag() {
       const descMatch =
         html.match(/<div class="job-details">([\s\S]*?)<\/div>/i) ||
         html.match(/class="job-details">([\s\S]*?)(?:<div class="mag-b"|<h2)/i);
-      const description = posting?.description || (descMatch ? descMatch[1] : html);
-      const plain = stripHtml(description);
+      const applyMatch =
+        html.match(/Method of Application([\s\S]*?)(?:Never pay|class="job-details"|$)/i) ||
+        html.match(/How to Apply([\s\S]*?)(?:Never pay|$)/i);
+      const description = `${posting?.description || (descMatch ? descMatch[1] : html)}\n${applyMatch ? applyMatch[0] : ""}`;
+      const plain = readableText(description);
       const remote =
         posting?.jobLocationType === "TELECOMMUTE" ||
         REMOTE_RE.test(`${item.titleLine}\n${plain}`);
@@ -1015,11 +1133,13 @@ async function fetchMyJobMag() {
         location,
         description,
         postedAt: posting?.datePosted || new Date().toISOString(),
-        salary: salaryMatch ? collapse(salaryMatch[1]) : "",
+        salary: salaryMatch && looksLikeSalary(salaryMatch[1]) ? collapse(decodeEntities(salaryMatch[1])) : extractSalaryHint(plain),
+        closingDate: extractClosingDate(plain),
         categoryHint: item.titleLine,
         tags: [],
         level: posting?.qualifications || "",
-        contactText: stripHtml(html).slice(0, 4000),
+        contactHtml: html,
+        contactText: plain,
       };
     } catch {
       return null;
@@ -1100,6 +1220,8 @@ async function fetchJobberman() {
         description: `${posting.description || ""}${experienceNote}`,
         postedAt: posting.datePosted,
         salary,
+        contactHtml: `${posting.description || ""}\n${page}`,
+        contactText: readableText(posting.description || ""),
         categoryHint: posting.occupationalCategory || posting.industry,
         tags: [posting.employmentType, posting.qualifications].filter(Boolean),
         level: posting.qualifications || "",
@@ -1168,7 +1290,7 @@ async function fetchHotNigerianJobs() {
       const left =
         (page.match(/class="jobdetails_left_col"([\s\S]*?)(?:jobdetails_right_col|footerbox)/i) ||
           [])[1] || page;
-      const text = stripHtml(left);
+      const text = readableText(left);
       const remoteEvidence = /\b(work from home|wfh|fully remote|remote job|remote role|\(remote\)|virtual assistant|telecommut)/i;
       if (!remoteEvidence.test(`${item.title}\n${item.url}\n${text}`)) return null;
       if (/\blocation:\s*(?!.*remote)[^\n]{0,40}(port harcourt|abuja|ibadan|kano|enugu|kaduna)/i.test(text)) {
@@ -1196,11 +1318,13 @@ async function fetchHotNigerianJobs() {
         location: /lagos/i.test(text) ? "Lagos, Nigeria" : "Nigeria",
         description: text.slice(0, 8000),
         postedAt: new Date().toISOString(),
-        salary: "",
+        salary: extractSalaryHint(text),
+        closingDate: extractClosingDate(text),
         categoryHint: item.title,
         tags: [],
         level: "",
-        contactText: text.slice(0, 5000),
+        contactHtml: left,
+        contactText: text.slice(0, 8000),
       };
     } catch {
       return null;

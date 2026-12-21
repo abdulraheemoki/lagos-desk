@@ -76,6 +76,7 @@ function contactLines(job) {
   const phones = job.contacts?.phones || [];
   const lines = [];
   emails.forEach((email) => lines.push(`Email: ${email}`));
+  if (job.applySubject) lines.push(`Email subject: ${job.applySubject}`);
   whatsapp.forEach((phone) => lines.push(`WhatsApp: ${phone}`));
   phones
     .filter((phone) => !whatsapp.includes(phone))
@@ -107,7 +108,7 @@ function renderContactActions(job) {
       <div class="contact-row">
         <p>Email: ${escapeHtml(email)}</p>
         <div class="contact-actions">
-          <a class="btn btn-secondary" href="mailto:${escapeHtml(email)}">Email</a>
+          <a class="btn btn-secondary" href="mailto:${escapeHtml(email)}${job.applySubject ? `?subject=${encodeURIComponent(job.applySubject)}` : ""}">Email</a>
           <button type="button" class="btn btn-secondary copy-contact" data-contact="${escapeHtml(email)}">Copy contact</button>
         </div>
       </div>
@@ -170,6 +171,7 @@ function jobPrompt(job) {
     `Salary: ${job.salary || "Not listed"}`,
     `Original listing: ${job.url}`,
     `Contact: ${contacts.length ? contacts.join("; ") : "No direct email or WhatsApp listed — apply via the job link"}`,
+    job.applySubject ? `Required email subject: ${job.applySubject}` : "",
     "",
     "Full job description",
     job.description || "No description was provided by the source.",
@@ -193,6 +195,7 @@ function pitchPrompt(job) {
     `Location scope: ${job.locationScope}`,
     `Original listing: ${job.url}`,
     `Contact: ${contacts.length ? contacts.join("; ") : "No direct email or WhatsApp listed — apply via the job link"}`,
+    job.applySubject ? `Required email subject: ${job.applySubject}` : "",
     "",
     "Full job description",
     job.description || "No description was provided by the source.",
@@ -284,6 +287,7 @@ function openDrawer(id) {
       <div><strong>Posted:</strong> ${escapeHtml(formatPosted(job.postedAt))}</div>
       <div><strong>Source:</strong> ${escapeHtml(job.source)}</div>
       <div><strong>Salary:</strong> ${escapeHtml(job.salary || "Not listed")}</div>
+      ${job.closingDate ? `<div><strong>Closing date:</strong> ${escapeHtml(job.closingDate)}</div>` : ""}
     </div>
     <p><a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Open original listing</a></p>
     <div class="actions apply-steps">
@@ -295,7 +299,7 @@ function openDrawer(id) {
       <h3>Contact details</h3>
       ${
         contacts.length
-          ? renderContactActions(job)
+          ? `${renderContactActions(job)}${job.applySubject ? `<p>Email subject: ${escapeHtml(job.applySubject)}</p>` : ""}`
           : "<p>No direct email or WhatsApp listed — apply via the job link</p>"
       }
       <button type="button" class="btn btn-secondary" id="get-contacts">Get employer contacts</button>
