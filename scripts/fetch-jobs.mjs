@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_PATH = join(ROOT, "data", "jobs.json");
 const UA =
   "Mozilla/5.0 (compatible; LagosDesk/1.0; +https://abdulraheemoki.github.io/lagos-desk/)";
-const TIMEOUT_MS = 18000;
+const TIMEOUT_MS = 20000;
 const DETAIL_TIMEOUT_MS = 14000;
 
 const SOURCE_META = {
@@ -52,13 +52,16 @@ const BOARD_EMAIL_BLOCKLIST = [
 ];
 
 const ENTRY_TITLE_RE =
-  /\b(intern(?:ship)?|graduate(?:\s+trainee)?|trainee|junior|jr\.?|assistant|coordinator|associate|apprentice|entry[-\s]?level|fresher|fresh\s+graduate|nysc|no\s+experience|will\s+train)\b/i;
+  /\b(intern(?:ship)?|graduate(?:\s+trainee)?|trainee|junior|jr\.?|assistant|coordinator|associate|apprentice|entry[-\s]?level|fresher|fresh\s+graduate|nysc|no\s+experience|will\s+train|customer\s+support|customer\s+service|resolution\s+officer|virtual\s+assistant|admin(?:istrative)?\s+assistant|social\s+media|content\s+(?:writer|assistant)|marketing\s+assistant|data\s+entry|community\s+moderator|research\s+assistant|sales\s+representative|appointment\s+setting|phone\s+sales|cold\s+caller|sdr|bdr|operations\s+associate|support\s+specialist|chat\s+support|customer\s+relations)\b/i;
+
+const NON_BEGINNER_TITLE_RE =
+  /\b(experienced|medical doctor|physician|general counsel|counsel|attorney|lawyer|consultant|strategist)\b/i;
 
 const ENTRY_TEXT_RE =
-  /\b(intern(?:ship)?|graduate\s+trainee|trainee|junior|entry[-\s]?level|fresher|fresh\s+graduate|nysc|no\s+experience(?:\s+required)?|0\s*[-–to]+\s*1\s+years?|zero\s+experience|training\s+(?:is\s+)?provided|will\s+train|we\s+will\s+train|full\s+training|training\s+provided)\b/i;
+  /\b(intern(?:ship)?|graduate\s+trainee|trainee|junior|entry[-\s]?level|fresher|fresh\s+graduate|nysc|no\s+experience(?:\s+required)?|0\s*[-–to]+\s*[12]\s+years?|1\s*[-–to]+\s*2\s+years?|zero\s+experience|training\s+(?:is\s+)?provided|will\s+train|we\s+will\s+train|full\s+training|training\s+provided|student[-\s]?friendly|recent\s+graduate)\b/i;
 
 const TRAINING_RE =
-  /\b(training\s+(?:is\s+)?provided|will\s+train|we\s+will\s+train|full\s+training|structured\s+training|no\s+experience(?:\s+required)?|without\s+prior\s+(?:professional\s+)?experience|0\s*[-–to]+\s*1\s+years?|fresh\s+graduate|graduate\s+trainee|intern(?:ship)?)\b/i;
+  /\b(training\s+(?:is\s+)?provided|will\s+train|we\s+will\s+train|full\s+training|structured\s+training|no\s+experience(?:\s+required)?|without\s+prior\s+(?:professional\s+)?experience|0\s*[-–to]+\s*[12]\s+years?|fresh\s+graduate|graduate\s+trainee|intern(?:ship)?|student[-\s]?friendly)\b/i;
 
 const SENIOR_TITLE_RE =
   /\b(senior|sr\.?|staff|principal|lead|manager|head\s+of|director|vp|vice\s+president|chief|architect)\b/i;
@@ -72,7 +75,13 @@ const RECAP_RE =
   /\b(recap|weekly recap|job opportunities roundup|latest graduate & management trainee)\b/i;
 
 const US_ONLY_TITLE_RE =
-  /\b(us[-\s]?remote|usa only|us only|united states only|uk only|canada only)\b/i;
+  /\b(us[-\s]?remote|usa only|us only|united states only|uk only|canada only|us\/ca|uk\s*&\s*ireland)\b/i;
+
+const TITLE_REGION_RESTRICT_RE =
+  /\b(usa|u\.s\.a?|united states|canada|uk|united kingdom|dach|latam|apac|australia|japan|poland|mexico|brazil|philippines|germany|netherlands|chile|argentina|colombia|türkiye|turkey|europe|francophone)\b/i;
+
+const DESC_REGION_RESTRICT_RE =
+  /\b(location:\s*remote\s*[\/–-]\s*(?:colombia|chile|argentina|brazil|mexico|türkiye|turkey|europe)|remote\s*[–-]\s*europe|located in (?:est|cst|pst|edt|cdt|pdt)|east or central us|headquarters:\s*(?:remote\s*-\s*)?(?:usa|united states|colombia|chile|argentina|türkiye|turkey)|francophone countries)\b/i;
 
 const FIELD_ONSITE_RE =
   /\b(attend assigned|match venues|visual estimates|same-day or next-day|travel to assigned|classroom and workshop|based in abuja|territories \(|field sales|door[-\s]?to[-\s]?door)\b/i;
@@ -90,10 +99,10 @@ const ONSITE_ONLY_RE =
   /\b(on[-\s]?site\s+only|fully\s+on[-\s]?site|in[-\s]?office\s+only|must\s+work\s+from\s+(?:the\s+)?office|no\s+remote)\b/i;
 
 const WORLDWIDE_RE =
-  /\b(worldwide|world\s*wide|anywhere(?:\s+in\s+the\s+world)?|work\s+from\s+anywhere|global(?:ly)?|international(?:ly)?|no\s+location\s+restriction|any\s+country)\b/i;
+  /\b(worldwide|world\s*wide|anywhere(?:\s+in\s+the\s+world)?|work\s+from\s+anywhere|global(?:ly)?|no\s+location\s+restriction|any\s+country)\b/i;
 
-const NIGERIA_RE = /\b(lagos|nigeria|nigerian|abuja|west\s+africa)\b/i;
-const AFRICA_RE = /\b(africa|african|emea|west\s+africa|sub[-\s]?saharan)\b/i;
+const NIGERIA_RE = /\b(lagos|nigeria|nigerian|west\s+africa)\b/i;
+const AFRICA_EMEA_RE = /\b(africa|african|emea|west\s+africa|sub[-\s]?saharan)\b/i;
 const GMT_WAT_RE =
   /\b(wat|west\s+africa\s+time|gmt(?:\s*[+-]\s*0)?|utc(?:\s*[+-]\s*0|\s*[+-]\s*1)?)\b/i;
 
@@ -103,11 +112,13 @@ const EXCLUDE_REGION_RE =
 const US_AUTH_RE =
   /\b(must\s+(?:be\s+)?(?:authorized|eligible)\s+to\s+work\s+in\s+the\s+(?:us|usa|united\s+states)|us\s+work\s+authorization|green\s+card|uscis)\b/i;
 
+const NON_WAT_TZ_ONLY_RE =
+  /\b((?:us|usa|eastern|pacific|central|mountain)\s+time(?:zone)?s?\s+only|must\s+(?:work|overlap|reside).{0,20}(?:pst|pdt|est|edt|cst|mst)|(?:pst|pdt|est|edt)\s+only)\b/i;
+
 const COUNTRY_HINTS = [
   "united states",
   "usa",
   "u.s.",
-  "u.s.a",
   "canada",
   "united kingdom",
   "uk",
@@ -137,36 +148,15 @@ const COUNTRY_HINTS = [
   "egypt",
   "morocco",
   "ukraine",
-  "serbia",
-  "romania",
-  "hungary",
-  "czechia",
-  "czech republic",
-  "greece",
-  "belgium",
-  "switzerland",
-  "austria",
-  "denmark",
-  "norway",
-  "finland",
-  "israel",
-  "uae",
-  "dubai",
-  "pakistan",
-  "bangladesh",
-  "indonesia",
-  "vietnam",
-  "thailand",
-  "malaysia",
-  "turkey",
-  "türkiye",
-  "chile",
-  "peru",
   "nigeria",
   "lagos",
-  "ghana",
-  "kenya",
 ];
+
+const SCOPE_RANK = {
+  "Lagos / Nigeria Remote": 0,
+  "Africa / EMEA Remote": 1,
+  "Worldwide Remote": 2,
+};
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -181,9 +171,7 @@ function decodeEntities(value) {
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
-      String.fromCharCode(parseInt(n, 16))
-    );
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
 }
 
 function stripHtml(html) {
@@ -226,9 +214,7 @@ async function fetchText(url, { timeout = TIMEOUT_MS, accept = "*/*" } = {}) {
         "Accept-Language": "en-US,en;q=0.9",
       },
     });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} for ${url}`);
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
     return await response.text();
   } finally {
     clearTimeout(timer);
@@ -267,6 +253,14 @@ function formatSalary(min, max, currency, period) {
   return `${cur}${Number(amount).toLocaleString("en-US")}${per}`;
 }
 
+function normalizeNgPhone(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  if (digits.startsWith("234") && digits.length === 13) return `+${digits}`;
+  if (digits.startsWith("0") && digits.length === 11) return `+234${digits.slice(1)}`;
+  if (digits.length === 10 && /^(70|80|81|90|91)/.test(digits)) return `+234${digits}`;
+  return "";
+}
+
 function extractContacts(text) {
   const source = String(text || "");
   const emails = [
@@ -284,7 +278,6 @@ function extractContacts(text) {
 
   const phones = new Set();
   const whatsapp = new Set();
-
   const waLinks = source.match(
     /(?:https?:\/\/)?(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=)\+?\d{10,15}/gi
   );
@@ -292,7 +285,6 @@ function extractContacts(text) {
     const digits = link.replace(/\D/g, "");
     if (digits) whatsapp.add(normalizeNgPhone(digits) || `+${digits}`);
   }
-
   const phoneMatches = source.match(
     /(?:\+?234|0)(?:70|80|81|90|91)\d{8}\b|\+234[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}/g
   );
@@ -300,51 +292,36 @@ function extractContacts(text) {
     const normalized = normalizeNgPhone(raw);
     if (normalized) phones.add(normalized);
   }
-
-  const waContext = /\bwhats?app\b/i.test(source);
-  if (waContext) {
+  if (/\bwhats?app\b/i.test(source)) {
     for (const phone of phones) whatsapp.add(phone);
   }
-
-  return {
-    emails,
-    phones: [...phones],
-    whatsapp: [...whatsapp],
-  };
-}
-
-function normalizeNgPhone(value) {
-  const digits = String(value || "").replace(/\D/g, "");
-  if (digits.startsWith("234") && digits.length === 13) return `+${digits}`;
-  if (digits.startsWith("0") && digits.length === 11) return `+234${digits.slice(1)}`;
-  if (digits.length === 10 && /^(70|80|81|90|91)/.test(digits)) return `+234${digits}`;
-  return "";
+  return { emails, phones: [...phones], whatsapp: [...whatsapp] };
 }
 
 function hasSeniorTitle(title) {
-  const cleaned = String(title || "").replace(LEAD_GEN_RE, " ");
-  return SENIOR_TITLE_RE.test(cleaned);
+  return SENIOR_TITLE_RE.test(String(title || "").replace(LEAD_GEN_RE, " "));
 }
 
 function requiresThreePlusYears(text) {
   const source = String(text || "");
   if (!EXPERIENCE_3PLUS_RE.test(source)) return false;
-  // Allow mentions that are clearly not a requirement, e.g. company history.
-  const requirementLike =
+  return (
     /(?:experience|experienced|minimum|at least|require[sd]?|must have).{0,40}(?:[3-9]|[1-9]\d)\s*\+?\s*(?:years?|yrs?)/i.test(
       source
     ) ||
-    /(?:[3-9]|[1-9]\d)\s*\+?\s*(?:years?|yrs?).{0,30}(?:experience|required)/i.test(
-      source
-    ) ||
-    /at least\s+[3-9]\s*yrs?\b/i.test(source);
-  return requirementLike;
+    /(?:[3-9]|[1-9]\d)\s*\+?\s*(?:years?|yrs?).{0,30}(?:experience|required)/i.test(source) ||
+    /at least\s+[3-9]\s*yrs?\b/i.test(source) ||
+    /(?:you have|must have|requires?|minimum of)\s+[3-9]\+?\s*(?:years?|yrs?)/i.test(source) ||
+    (/\b[3-9]\+\s*(?:years?|yrs?)\b/i.test(source) &&
+      !/\b(?:over|for)\s+[3-9]\+\s*(?:years?|yrs?)\b/i.test(source))
+  );
 }
 
 function isEntryLevel(job) {
   const title = job.title || "";
-  const text = `${title}\n${job.descriptionText || ""}\n${job.level || ""}`;
+  const text = `${title}\n${job.descriptionText || ""}`;
   if (hasSeniorTitle(title)) return false;
+  if (NON_BEGINNER_TITLE_RE.test(title)) return false;
   if (requiresThreePlusYears(job.descriptionText || "")) return false;
   if (
     /\b(highly experienced|extensive (?:demonstrable )?experience|seasoned professional)\b/i.test(
@@ -356,17 +333,20 @@ function isEntryLevel(job) {
 
   const level = String(job.level || "").toLowerCase();
   if (
-    /(senior|director|manager|lead|principal|staff|executive)/.test(level) &&
+    /(senior|director|manager|lead|principal|staff)/.test(level) &&
     !/(entry|junior|intern|graduate|trainee)/.test(level)
   ) {
     return false;
   }
 
   if (ENTRY_TITLE_RE.test(title)) return true;
-  if (/(entry|junior|intern|graduate|trainee|apprentice|student)/i.test(level)) {
+  if (ENTRY_TEXT_RE.test(text)) return true;
+  if (
+    /(entry|junior|intern|graduate|trainee|apprentice|student)/i.test(level) &&
+    ENTRY_TITLE_RE.test(`${title} ${job.categoryHint || ""}`)
+  ) {
     return true;
   }
-  if (ENTRY_TEXT_RE.test(text)) return true;
   return false;
 }
 
@@ -380,113 +360,113 @@ function classifyLocation(job) {
   const title = job.title || "";
   const description = job.descriptionText || "";
   const blob = `${title}\n${location}\n${description}`;
+  const head = `${title}\n${location}\n${description.slice(0, 700)}`;
 
   if (RECAP_RE.test(title) || RECAP_RE.test(description.slice(0, 240))) return null;
   if (US_ONLY_TITLE_RE.test(title) || US_ONLY_TITLE_RE.test(location)) return null;
+  if (DESC_REGION_RESTRICT_RE.test(head) && !NIGERIA_RE.test(head)) return null;
   if (NON_ENGLISH_ROLE_RE.test(`${title}\n${description.slice(0, 400)}`)) return null;
   if (CLOSED_AUDIENCE_RE.test(description)) return null;
   if (FIELD_ONSITE_RE.test(`${title}\n${description}`)) return null;
+  if (/\bin-person\b/i.test(description) && /\b(demo|demonstration|visit|onboard schools|across nigeria)\b/i.test(description)) {
+    return null;
+  }
   if (
     /\b(classroom|in[-\s]?person|on[-\s]?site|work from (?:the )?office)\b/i.test(description) &&
     !REMOTE_RE.test(blob)
   ) {
     return null;
   }
-  if (/\babuja\b/i.test(title) && !/\blagos\b/i.test(`${title} ${location}`)) {
+  if (/\babuja\b/i.test(title) && !/\blagos\b/i.test(`${title} ${location}`)) return null;
+  if (
+    /\bhybrid\b/i.test(`${title} ${location} ${description}`) &&
+    /\b(office|on[-\s]?site)\b/i.test(description)
+  ) {
     return null;
   }
-  if (/\bhybrid\b/i.test(`${title} ${location} ${description}`) && /\b(office|on[-\s]?site)\b/i.test(description)) {
-    return null;
-  }
-  if (ONSITE_ONLY_RE.test(blob) && !REMOTE_RE.test(blob)) {
-    return null;
-  }
+  if (ONSITE_ONLY_RE.test(blob) && !REMOTE_RE.test(blob)) return null;
   if (job.forceOnsite) return null;
   if (EXCLUDE_REGION_RE.test(`${location}\n${title}`)) return null;
-  if (US_AUTH_RE.test(blob) && !NIGERIA_RE.test(blob) && !WORLDWIDE_RE.test(location)) {
+  if (US_AUTH_RE.test(blob) && !NIGERIA_RE.test(blob) && !WORLDWIDE_RE.test(location)) return null;
+  if (NON_WAT_TZ_ONLY_RE.test(head) && !NIGERIA_RE.test(head) && !WORLDWIDE_RE.test(location)) {
     return null;
   }
 
-  const nigeriaHit =
-    NIGERIA_RE.test(`${location}\n${title}`) ||
-    (/\bnigeria\b/i.test(description.slice(0, 500)) &&
-      (REMOTE_RE.test(blob) || job.source === "myjobmag" || job.source === "jobberman" || job.source === "hotnigerianjobs"));
-  const africaHit =
-    /\b(africa|west africa|emea|sub[-\s]?saharan africa)\b/i.test(location) ||
-    GMT_WAT_RE.test(location);
-  const worldwideHit = WORLDWIDE_RE.test(location) || WORLDWIDE_RE.test(title);
-
-  // A single foreign country is not Lagos-eligible, even if that country is in Africa.
-  const singleForeignCountry =
-    /^(south africa|kenya|ghana|egypt|morocco|uganda|tanzania|rwanda)$/i.test(location.trim());
-  if (singleForeignCountry) return null;
   const remoteHit =
     job.remote === true ||
     REMOTE_RE.test(`${title}\n${location}\n${description}`) ||
     job.sourceIsRemoteBoard;
-
   if (!remoteHit) return null;
 
-  if (nigeriaHit && (REMOTE_RE.test(blob) || job.remote === true || job.sourceIsRemoteBoard)) {
-    return "Lagos / Nigeria Remote";
+  const nigeriaHit =
+    NIGERIA_RE.test(`${location}\n${title}`) ||
+    (/\bnigeria\b/i.test(description.slice(0, 500)) &&
+      (REMOTE_RE.test(blob) ||
+        ["myjobmag", "jobberman", "hotnigerianjobs"].includes(job.source)));
+  if (
+    TITLE_REGION_RESTRICT_RE.test(title) &&
+    !NIGERIA_RE.test(title) &&
+    !WORLDWIDE_RE.test(title) &&
+    !AFRICA_EMEA_RE.test(title)
+  ) {
+    return null;
   }
+
+  if (nigeriaHit) return "Lagos / Nigeria Remote";
 
   const listedCountries = mentionsCountryList(location);
   const nigeriaListed = listedCountries.some((c) => c === "nigeria" || c === "lagos");
-  const onlyRestrictedCountries =
-    listedCountries.length > 0 &&
-    !nigeriaListed &&
-    !africaHit &&
-    !worldwideHit &&
-    !/\b(emea|africa)\b/i.test(location);
+  if (nigeriaListed) return "Lagos / Nigeria Remote";
 
-  if (onlyRestrictedCountries) {
-    // A closed country list that omits Nigeria is not Lagos-eligible.
-    const africaCountry = listedCountries.some((c) =>
-      ["south africa", "kenya", "ghana"].includes(c)
-    );
-    if (!(africaCountry && /\bafrica\b/i.test(location))) return null;
+  const africaHit = AFRICA_EMEA_RE.test(location) || GMT_WAT_RE.test(location);
+  const worldwideHit =
+    WORLDWIDE_RE.test(location) ||
+    WORLDWIDE_RE.test(title) ||
+    /^(remote|anywhere|worldwide|global)?$/i.test(location);
+
+  if (
+    TITLE_REGION_RESTRICT_RE.test(title) &&
+    !NIGERIA_RE.test(title) &&
+    !WORLDWIDE_RE.test(title) &&
+    !AFRICA_EMEA_RE.test(title)
+  ) {
+    return null;
   }
 
-  if (africaHit && !EXCLUDE_REGION_RE.test(location)) {
-    if (/\beurope only\b|\beu only\b/i.test(location)) return null;
+  const onlyRestrictedCountries =
+    listedCountries.length > 0 && !nigeriaListed && !africaHit && !worldwideHit;
+  if (onlyRestrictedCountries) return null;
+
+  if (
+    /^(usa|us|united states|uk|united kingdom|canada|australia|europe|eu|latam|latin america|apac|asia|germany|south africa|kenya|ghana)$/i.test(
+      location.trim()
+    )
+  ) {
+    return null;
+  }
+
+  if (africaHit && !EXCLUDE_REGION_RE.test(location)) return "Africa / EMEA Remote";
+  if (worldwideHit && listedCountries.length === 0) return "Worldwide Remote";
+  if (/\bemea\b/i.test(location) && !/\beurope only\b/i.test(location)) {
+    return "Africa / EMEA Remote";
+  }
+  if (GMT_WAT_RE.test(location) && listedCountries.length === 0) {
     return "Africa / EMEA Remote";
   }
 
-  if (worldwideHit && listedCountries.length === 0) {
-    return "Worldwide Remote";
-  }
-
-  if (worldwideHit && nigeriaListed) {
-    return "Lagos / Nigeria Remote";
-  }
-
   if (
-    (!location || /^(remote|anywhere|worldwide|global)$/i.test(location)) &&
     job.sourceIsRemoteBoard &&
-    !EXCLUDE_REGION_RE.test(blob) &&
-    !onlyRestrictedCountries
+    (!location || /^(remote|anywhere|worldwide|global)$/i.test(location)) &&
+    !EXCLUDE_REGION_RE.test(head)
   ) {
-    if (NIGERIA_RE.test(description)) return "Lagos / Nigeria Remote";
-    if (AFRICA_RE.test(description) && !EXCLUDE_REGION_RE.test(description)) {
-      return "Africa / EMEA Remote";
-    }
+    if (AFRICA_EMEA_RE.test(description.slice(0, 500))) return "Africa / EMEA Remote";
     if (
-      !/\b(united states|usa|u\.s\.a?|canada only|uk only|europe only)\b/i.test(
-        `${title} ${description.slice(0, 400)}`
+      !/\b(united states only|usa only|uk only|canada only|europe only|must be located in the (?:us|usa|united states|uk|united kingdom))\b/i.test(
+        head
       )
     ) {
       return "Worldwide Remote";
     }
-  }
-
-  // Explicit EMEA in a mixed location string still counts if Nigeria is not excluded.
-  if (/\bemea\b/i.test(location) && !/\beurope only\b/i.test(location)) {
-    return "Africa / EMEA Remote";
-  }
-
-  if (GMT_WAT_RE.test(location) && listedCountries.length === 0) {
-    return "Africa / EMEA Remote";
   }
 
   return null;
@@ -506,16 +486,12 @@ function categorize(job) {
   }
   if (
     pick(
-      /\b(customer support|customer service|customer success|helpdesk|help desk|chat support|technical support|community specialist)\b/
+      /\b(customer support|customer service|customer success|helpdesk|help desk|chat support|technical support|community specialist|community moderator)\b/
     )
   ) {
     return "Customer Support";
   }
-  if (
-    pick(
-      /\b(social media|marketing|seo|content creator|community manager|growth|advertising)\b/
-    )
-  ) {
+  if (pick(/\b(social media|marketing|seo|content creator|community manager|growth|advertising)\b/)) {
     return "Marketing & Social";
   }
   if (pick(/\b(writer|writing|copywriter|content writer|editor|editorial|transcription)\b/)) {
@@ -534,10 +510,36 @@ function categorize(job) {
   ) {
     return "Tech & Data";
   }
-  if (pick(/\b(sales|sdr|business development|account executive|operations|ops|recruit)\b/)) {
+  if (pick(/\b(sales|sdr|bdr|business development|account executive|operations|ops|recruit)\b/)) {
     return "Sales & Ops";
   }
   return "Sales & Ops";
+}
+
+function cleanCompanyUrl(value) {
+  const url = String(value || "").trim();
+  if (!/^https?:\/\//i.test(url)) return "";
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    const blocked = [
+      "myjobmag.com",
+      "jobberman.com",
+      "hotnigerianjobs.com",
+      "remotive.com",
+      "jobicy.com",
+      "arbeitnow.com",
+      "remoteok.com",
+      "himalayas.app",
+      "weworkremotely.com",
+      "workingnomads.com",
+      "linkedin.com",
+      "ringier.com",
+    ];
+    if (blocked.some((item) => host === item || host.endsWith(`.${item}`))) return "";
+    return url;
+  } catch {
+    return "";
+  }
 }
 
 function normalizeJob(raw) {
@@ -549,14 +551,14 @@ function normalizeJob(raw) {
     descriptionText,
     location: collapse(decodeEntities(raw.location || "")),
   };
-  if (!job.title || !job.url) return null;
+  if (!job.title || !job.url || !/^https?:\/\//i.test(job.url)) return null;
+  if (descriptionText.length < 60) return null;
 
   const locationScope = classifyLocation(job);
   if (!locationScope) return null;
   if (!isEntryLevel(job)) return null;
 
   const contacts = extractContacts(`${job.descriptionText}\n${raw.contactText || ""}`);
-  const trainingOrNoExp = TRAINING_RE.test(`${job.title}\n${job.descriptionText}`);
   const postedAt = parseDate(job.postedAt) || new Date().toISOString();
 
   return {
@@ -570,11 +572,12 @@ function normalizeJob(raw) {
     source: SOURCE_META[job.source]?.name || job.source,
     sourceId: job.source,
     url: job.url,
+    companyUrl: cleanCompanyUrl(job.companyUrl),
     salary: job.salary || "",
     description: job.descriptionText,
     excerpt: job.descriptionText.slice(0, 280),
     contacts,
-    trainingOrNoExp,
+    trainingOrNoExp: TRAINING_RE.test(`${job.title}\n${job.descriptionText}`),
     tags: Array.isArray(job.tags) ? job.tags.slice(0, 12).map(String) : [],
   };
 }
@@ -584,9 +587,10 @@ function dedupe(jobs) {
   const out = [];
   for (const job of jobs) {
     const key = `${job.title.toLowerCase()}|${job.company.toLowerCase()}`;
-    if (seen.has(key) || seen.has(job.url)) continue;
+    const urlKey = job.url.replace(/[?#].*$/, "").toLowerCase();
+    if (seen.has(key) || seen.has(urlKey)) continue;
     seen.add(key);
-    seen.add(job.url);
+    seen.add(urlKey);
     out.push(job);
   }
   return out;
@@ -601,8 +605,27 @@ async function mapPool(items, limit, mapper) {
       results[current] = await mapper(items[current], current);
     }
   }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(limit, items.length || 1) }, worker));
   return results;
+}
+
+function parseRssItems(xml) {
+  const items = [];
+  const chunks = String(xml).split(/<item>/i).slice(1);
+  for (const chunk of chunks) {
+    const body = chunk.split(/<\/item>/i)[0];
+    const read = (tag) => {
+      const match = body.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+      if (!match) return "";
+      return decodeEntities(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")).trim();
+    };
+    const readAll = (tag) =>
+      [...body.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "gi"))].map((match) =>
+        decodeEntities(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")).trim()
+      );
+    items.push({ body, read, readAll });
+  }
+  return items;
 }
 
 async function fetchRemotive() {
@@ -627,7 +650,7 @@ async function fetchRemotive() {
 async function fetchJobicy() {
   const pages = [];
   let cursor = "";
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const url = cursor
       ? `https://jobicy.com/api/v2/remote-jobs?count=100&cursor=${encodeURIComponent(cursor)}`
       : "https://jobicy.com/api/v2/remote-jobs?count=100";
@@ -636,37 +659,68 @@ async function fetchJobicy() {
     if (!data.hasMore || !data.nextCursor) break;
     cursor = data.nextCursor;
   }
-  try {
-    const anywhere = await fetchJson(
-      "https://jobicy.com/api/v2/remote-jobs?count=100&geo=anywhere"
-    );
-    pages.push(...(anywhere.jobs || []));
-  } catch {
-    // Optional extra query; the main feed is enough if this fails.
+  for (const extra of [
+    "https://jobicy.com/api/v2/remote-jobs?count=100&geo=anywhere",
+    "https://jobicy.com/api/v2/remote-jobs?count=100&geo=emea",
+    "https://jobicy.com/api/v2/remote-jobs?count=100&industry=customer-support",
+  ]) {
+    try {
+      const data = await fetchJson(extra);
+      pages.push(...(data.jobs || []));
+    } catch {
+      // Optional query.
+    }
   }
-  return pages.map((job) => ({
-    source: "jobicy",
-    sourceIsRemoteBoard: true,
-    remote: true,
-    title: job.jobTitle,
-    company: job.companyName,
-    url: job.url,
-    location: job.jobGeo,
-    description: job.jobDescription || job.jobExcerpt,
-    postedAt: job.pubDate,
-    salary: formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency, job.salaryPeriod),
-    categoryHint: Array.isArray(job.jobIndustry) ? job.jobIndustry.join(" ") : job.jobIndustry,
-    tags: [...(job.jobIndustry || []), ...(job.jobType || [])],
-    level: job.jobLevel,
-  }));
+  try {
+    const xml = await fetchText("https://jobicy.com/feed/job_feed", {
+      accept: "application/rss+xml, application/xml, text/xml, */*",
+    });
+    for (const item of parseRssItems(xml)) {
+      pages.push({
+        jobTitle: item.read("title"),
+        companyName: item.read("dc:creator") || item.read("author") || "Unknown company",
+        url: item.read("link"),
+        jobGeo: item.read("region") || item.read("location") || "",
+        jobDescription: item.read("content:encoded") || item.read("description"),
+        pubDate: item.read("pubDate"),
+        jobLevel: "",
+        jobIndustry: item.readAll("category"),
+        jobType: [],
+      });
+    }
+  } catch {
+    // RSS is optional.
+  }
+
+  const seen = new Set();
+  return pages
+    .filter((job) => {
+      const key = job.url || job.jobTitle;
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((job) => ({
+      source: "jobicy",
+      sourceIsRemoteBoard: true,
+      remote: true,
+      title: job.jobTitle,
+      company: job.companyName,
+      url: job.url,
+      location: job.jobGeo,
+      description: job.jobDescription || job.jobExcerpt,
+      postedAt: job.pubDate,
+      salary: formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency, job.salaryPeriod),
+      categoryHint: Array.isArray(job.jobIndustry) ? job.jobIndustry.join(" ") : job.jobIndustry,
+      tags: [...(job.jobIndustry || []), ...(job.jobType || [])],
+      level: job.jobLevel,
+    }));
 }
 
 async function fetchArbeitnow() {
   const jobs = [];
-  for (let page = 1; page <= 3; page++) {
-    const data = await fetchJson(
-      `https://www.arbeitnow.com/api/job-board-api?page=${page}`
-    );
+  for (let page = 1; page <= 5; page++) {
+    const data = await fetchJson(`https://www.arbeitnow.com/api/job-board-api?page=${page}`);
     jobs.push(...(data.data || []));
     if (!data.links?.next) break;
   }
@@ -699,7 +753,7 @@ async function fetchRemoteOk() {
       title: job.position,
       company: job.company,
       url: job.url || job.apply_url,
-      location: job.location,
+      location: job.location || "",
       description: job.description,
       postedAt: job.date || job.epoch,
       salary: formatSalary(job.salary_min, job.salary_max, "USD", "year"),
@@ -709,10 +763,32 @@ async function fetchRemoteOk() {
     }));
 }
 
+function mapHimalayasJob(job) {
+  const restrictions = Array.isArray(job.locationRestrictions)
+    ? job.locationRestrictions.join(", ")
+    : job.locationRestriction || "";
+  const worldwide = !restrictions;
+  return {
+    source: "himalayas",
+    sourceIsRemoteBoard: true,
+    remote: true,
+    title: job.title,
+    company: job.companyName,
+    url: job.applicationLink || job.guid || job.link,
+    location: worldwide ? "Worldwide" : restrictions,
+    description: job.description || job.excerpt || job.content,
+    postedAt: job.pubDate,
+    salary: formatSalary(job.minSalary, job.maxSalary, job.currency, job.salaryPeriod),
+    categoryHint: [...(job.categories || []), ...(job.parentCategories || [])].join(" "),
+    tags: job.categories || [],
+    level: Array.isArray(job.seniority) ? job.seniority.join(" ") : job.seniority,
+  };
+}
+
 async function fetchHimalayas() {
   const collected = [];
   let cursor = "";
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 8; i++) {
     const url = cursor
       ? `https://himalayas.app/jobs/api?cursor=${encodeURIComponent(cursor)}`
       : "https://himalayas.app/jobs/api?limit=20";
@@ -726,9 +802,13 @@ async function fetchHimalayas() {
     "nigeria",
     "lagos",
     "africa",
+    "africa remote",
     "graduate trainee",
     "intern nigeria",
     "junior assistant",
+    "customer support",
+    "virtual assistant",
+    "data entry",
     "worldwide junior",
     "entry level remote",
   ];
@@ -739,81 +819,77 @@ async function fetchHimalayas() {
       );
       collected.push(...(data.jobs || []));
     } catch {
-      // Keep going if one search query fails.
+      // Keep going if one search fails.
     }
   }
 
-  return collected.map((job) => {
-    const restrictions = Array.isArray(job.locationRestrictions)
-      ? job.locationRestrictions.join(", ")
-      : "";
-    const worldwide = !job.locationRestrictions || job.locationRestrictions.length === 0;
-    return {
-      source: "himalayas",
-      sourceIsRemoteBoard: true,
-      remote: true,
-      title: job.title,
-      company: job.companyName,
-      url: job.applicationLink || job.guid,
-      location: worldwide ? "Worldwide" : restrictions,
-      description: job.description || job.excerpt,
-      postedAt: job.pubDate,
-      salary: formatSalary(job.minSalary, job.maxSalary, job.currency, job.salaryPeriod),
-      categoryHint: [...(job.categories || []), ...(job.parentCategories || [])].join(" "),
-      tags: job.categories || [],
-      level: Array.isArray(job.seniority) ? job.seniority.join(" ") : job.seniority,
-    };
-  });
-}
-
-function parseRssItems(xml) {
-  const items = [];
-  const chunks = String(xml).split(/<item>/i).slice(1);
-  for (const chunk of chunks) {
-    const body = chunk.split(/<\/item>/i)[0];
-    const read = (tag) => {
-      const match = body.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
-      if (!match) return "";
-      return decodeEntities(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")).trim();
-    };
-    items.push({
-      title: read("title"),
-      region: read("region"),
-      country: read("country"),
-      category: read("category"),
-      type: read("type"),
-      description: read("description"),
-      pubDate: read("pubDate"),
-      link: read("link") || read("guid"),
-      skills: read("skills"),
+  try {
+    const xml = await fetchText("https://himalayas.app/jobs/rss", {
+      accept: "application/rss+xml, application/xml, text/xml, */*",
     });
+    for (const item of parseRssItems(xml)) {
+      const locations = item.readAll("himalayasJobs:locationRestriction");
+      collected.push({
+        title: item.read("title"),
+        companyName: item.read("himalayasJobs:companyName") || "Unknown company",
+        applicationLink: item.read("link"),
+        guid: item.read("guid"),
+        locationRestrictions: locations,
+        description: item.read("content:encoded") || item.read("description"),
+        pubDate: item.read("pubDate"),
+        categories: item.readAll("category"),
+        seniority: "",
+      });
+    }
+  } catch {
+    // RSS is optional.
   }
-  return items;
+
+  return collected.map(mapHimalayasJob);
 }
 
 async function fetchWwr() {
-  const xml = await fetchText("https://weworkremotely.com/remote-jobs.rss", {
-    accept: "application/rss+xml, application/xml, text/xml, */*",
-  });
-  return parseRssItems(xml).map((item) => {
-    const [company, ...rest] = item.title.split(":");
-    const title = rest.length ? rest.join(":").trim() : item.title;
-    return {
-      source: "wwr",
-      sourceIsRemoteBoard: true,
-      remote: true,
-      title,
-      company: rest.length ? company.trim() : "Unknown company",
-      url: item.link.split("?")[0],
-      location: item.region || item.country || "Anywhere in the World",
-      description: item.description,
-      postedAt: item.pubDate,
-      salary: "",
-      categoryHint: item.category,
-      tags: [item.category, item.type, item.skills].filter(Boolean),
-      level: item.type,
-    };
-  });
+  const feeds = [
+    "https://weworkremotely.com/remote-jobs.rss",
+    "https://weworkremotely.com/categories/remote-customer-support-jobs.rss",
+    "https://weworkremotely.com/categories/remote-sales-and-marketing-jobs.rss",
+    "https://weworkremotely.com/categories/remote-design-jobs.rss",
+    "https://weworkremotely.com/categories/remote-management-and-finance-jobs.rss",
+  ];
+  const jobs = [];
+  const seen = new Set();
+  for (const feed of feeds) {
+    try {
+      const xml = await fetchText(feed, {
+        accept: "application/rss+xml, application/xml, text/xml, */*",
+      });
+      for (const item of parseRssItems(xml)) {
+        const link = (item.read("link") || item.read("guid")).split("?")[0];
+        if (!link || seen.has(link)) continue;
+        seen.add(link);
+        const rawTitle = item.read("title");
+        const [company, ...rest] = rawTitle.split(":");
+        jobs.push({
+          source: "wwr",
+          sourceIsRemoteBoard: true,
+          remote: true,
+          title: rest.length ? rest.join(":").trim() : rawTitle,
+          company: rest.length ? company.trim() : "Unknown company",
+          url: link,
+          location: item.read("region") || item.read("country") || "Anywhere in the World",
+          description: item.read("description"),
+          postedAt: item.read("pubDate"),
+          salary: "",
+          categoryHint: item.read("category"),
+          tags: [item.read("category"), item.read("type"), item.read("skills")].filter(Boolean),
+          level: item.read("type"),
+        });
+      }
+    } catch {
+      // Skip a failed category feed.
+    }
+  }
+  return jobs;
 }
 
 async function fetchNomads() {
@@ -843,22 +919,45 @@ function parseMyJobMagList(html) {
   const re = /<h2><a href="(\/job\/[^"]+)">([^<]+)<\/a><\/h2>/gi;
   let match;
   while ((match = re.exec(html))) {
-    jobs.push({
-      href: match[1],
-      titleLine: decodeEntities(match[2]),
-    });
+    jobs.push({ href: match[1], titleLine: decodeEntities(match[2]) });
   }
   return jobs;
+}
+
+function extractJsonLd(html) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  const nodes = [];
+  for (const block of blocks) {
+    try {
+      const parsed = JSON.parse(block[1]);
+      if (Array.isArray(parsed)) nodes.push(...parsed);
+      else if (parsed["@graph"]) nodes.push(...parsed["@graph"]);
+      else nodes.push(parsed);
+    } catch {
+      // Ignore invalid JSON-LD.
+    }
+  }
+  return nodes;
 }
 
 async function fetchMyJobMag() {
   const listUrls = [
     "https://www.myjobmag.com/jobs-by-type/remote",
     "https://www.myjobmag.com/jobs-by-type/remote/2",
+    "https://www.myjobmag.com/jobs-by-type/remote/3",
+    "https://www.myjobmag.com/jobs-by-type/remote/4",
+    "https://www.myjobmag.com/jobs-by-type/remote/5",
+    "https://www.myjobmag.com/jobs-by-type/remote/6",
+    "https://www.myjobmag.com/jobs-by-type/remote/7",
+    "https://www.myjobmag.com/jobs-by-type/remote/8",
+    "https://www.myjobmag.com/jobs-by-type/remote/9",
+    "https://www.myjobmag.com/jobs-by-type/remote/10",
     "https://www.myjobmag.com/search/jobs?q=virtual+assistant",
     "https://www.myjobmag.com/search/jobs?q=intern",
+    "https://www.myjobmag.com/search/jobs?q=remote+intern",
     "https://www.myjobmag.com/search/jobs?q=graduate+trainee",
-    "https://www.myjobmag.com/search/jobs?q=work+from+home",
+    "https://www.myjobmag.com/search/jobs?q=customer+service+remote",
+    "https://www.myjobmag.com/search/jobs?q=data+entry",
   ];
   const listed = [];
   for (const url of listUrls) {
@@ -878,7 +977,7 @@ async function fetchMyJobMag() {
     unique.push(item);
   }
 
-  const details = await mapPool(unique.slice(0, 36), 4, async (item) => {
+  const details = await mapPool(unique.slice(0, 150), 5, async (item) => {
     try {
       const html = await fetchText(`https://www.myjobmag.com${item.href}`, {
         timeout: DETAIL_TIMEOUT_MS,
@@ -890,21 +989,18 @@ async function fetchMyJobMag() {
         html.match(/<div class="job-details">([\s\S]*?)<\/div>/i) ||
         html.match(/class="job-details">([\s\S]*?)(?:<div class="mag-b"|<h2)/i);
       const description = posting?.description || (descMatch ? descMatch[1] : html);
-      const salaryMatch = stripHtml(description).match(/Salary:\s*([^\n]+)/i);
       const plain = stripHtml(description);
       const remote =
         posting?.jobLocationType === "TELECOMMUTE" ||
-        REMOTE_RE.test(`${item.titleLine}\n${plain}\n${html.slice(0, 2500)}`);
+        REMOTE_RE.test(`${item.titleLine}\n${plain}`);
       const locality =
         posting?.jobLocation?.[0]?.address?.addressLocality ||
         posting?.jobLocation?.address?.addressLocality ||
         "";
       let location = posting?.applicantLocationRequirements?.name || "Nigeria";
-      if (remote && /nigeria/i.test(location)) location = `Remote, ${location}`;
+      if (remote && /nigeria/i.test(String(location))) location = `Remote, ${location}`;
       else if (locality) location = `${locality}, Nigeria`;
-      if (/location:\s*remote[^\n]{0,40}nigeria/i.test(plain) || /remote,\s*nigeria/i.test(plain)) {
-        location = "Remote, Nigeria";
-      }
+      const salaryMatch = plain.match(/Salary:\s*([^\n]+)/i);
       return {
         source: "myjobmag",
         sourceIsRemoteBoard: posting?.jobLocationType === "TELECOMMUTE",
@@ -914,6 +1010,7 @@ async function fetchMyJobMag() {
         company:
           posting?.hiringOrganization?.name ||
           (titleMatch ? titleMatch[2].trim() : "Unknown company"),
+        companyUrl: posting?.hiringOrganization?.url || posting?.hiringOrganization?.sameAs || "",
         url: `https://www.myjobmag.com${item.href}`,
         location,
         description,
@@ -921,7 +1018,7 @@ async function fetchMyJobMag() {
         salary: salaryMatch ? collapse(salaryMatch[1]) : "",
         categoryHint: item.titleLine,
         tags: [],
-        level: "",
+        level: posting?.qualifications || "",
         contactText: stripHtml(html).slice(0, 4000),
       };
     } catch {
@@ -932,50 +1029,52 @@ async function fetchMyJobMag() {
   return details.filter(Boolean);
 }
 
-function extractJsonLd(html) {
-  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-  const nodes = [];
-  for (const block of blocks) {
+async function fetchJobberman() {
+  const listUrls = [
+    "https://www.jobberman.com/jobs/remote",
+    "https://www.jobberman.com/jobs/remote?page=2",
+    "https://www.jobberman.com/jobs/remote?page=3",
+    "https://www.jobberman.com/jobs/remote?page=4",
+    "https://www.jobberman.com/jobs/remote?page=5",
+    "https://www.jobberman.com/jobs/remote?page=6",
+    "https://www.jobberman.com/jobs/remote?page=7",
+    "https://www.jobberman.com/jobs/remote?page=8",
+    "https://www.jobberman.com/jobs?q=intern",
+    "https://www.jobberman.com/jobs?q=graduate+trainee",
+    "https://www.jobberman.com/jobs?q=virtual+assistant",
+  ];
+  const links = [];
+  const seen = new Set();
+  for (const url of listUrls) {
     try {
-      const parsed = JSON.parse(block[1]);
-      if (Array.isArray(parsed)) nodes.push(...parsed);
-      else if (parsed["@graph"]) nodes.push(...parsed["@graph"]);
-      else nodes.push(parsed);
+      const html = await fetchText(url, { accept: "text/html" });
+      for (const link of html.matchAll(/https:\/\/www\.jobberman\.com\/listings\/[a-z0-9-]+/gi)) {
+        if (seen.has(link[0])) continue;
+        seen.add(link[0]);
+        links.push(link[0]);
+      }
     } catch {
-      // Ignore invalid JSON-LD.
+      // Skip a failed listing page.
     }
   }
-  return nodes;
-}
 
-async function fetchJobberman() {
-  const html = await fetchText("https://www.jobberman.com/jobs/remote", {
-    accept: "text/html",
-  });
-  const links = [
-    ...new Set(
-      [...html.matchAll(/https:\/\/www\.jobberman\.com\/listings\/[a-z0-9-]+/gi)].map(
-        (match) => match[0]
-      )
-    ),
-  ].slice(0, 24);
-
-  const details = await mapPool(links, 4, async (url) => {
+  const details = await mapPool(links.slice(0, 110), 5, async (url) => {
     try {
-      const page = await fetchText(url, {
-        timeout: DETAIL_TIMEOUT_MS,
-        accept: "text/html",
-      });
+      const page = await fetchText(url, { timeout: DETAIL_TIMEOUT_MS, accept: "text/html" });
       const posting = extractJsonLd(page).find((node) => node && node["@type"] === "JobPosting");
       if (!posting) return null;
       const pageTitle = (page.match(/<title>([^<]+)<\/title>/i) || [])[1] || "";
       const companyFromTitle = decodeEntities(pageTitle).match(/ at (.+?) \| Jobberman/i);
+      const hiringId = posting.hiringOrganization?.["@id"] || posting.hiringOrganization?.id;
       const orgNode = extractJsonLd(page).find(
         (node) =>
           node &&
           node["@type"] === "Organization" &&
-          node.name &&
-          node.name !== "Jobberman Nigeria"
+          ((hiringId && node["@id"] === hiringId) ||
+            (node.name &&
+              node.name !== "Jobberman Nigeria" &&
+              node.name !== "Ringier" &&
+              String(node["@id"] || "").includes("agency")))
       );
       const salary = posting.baseSalary?.value
         ? formatSalary(
@@ -995,10 +1094,9 @@ async function fetchJobberman() {
         forceOnsite: posting.jobLocationType && posting.jobLocationType !== "TELECOMMUTE",
         title: posting.title,
         company: companyFromTitle?.[1] || orgNode?.name || "Unknown company",
+        companyUrl: orgNode?.url || posting.hiringOrganization?.url || "",
         url,
-        location:
-          posting.applicantLocationRequirements?.name ||
-          (posting.jobLocationType === "TELECOMMUTE" ? "Nigeria" : "Nigeria"),
+        location: posting.applicantLocationRequirements?.name || "Nigeria",
         description: `${posting.description || ""}${experienceNote}`,
         postedAt: posting.datePosted,
         salary,
@@ -1015,34 +1113,54 @@ async function fetchJobberman() {
 }
 
 async function fetchHotNigerianJobs() {
-  const html = await fetchText("https://www.hotnigerianjobs.com/", { accept: "text/html" });
-  const pairs = [
-    ...html.matchAll(
-      /<a href='(https:\/\/www\.hotnigerianjobs\.com\/hotjobs\/\d+\/[^']+)'>([^<]+)<\/a>/gi
-    ),
-  ].map((match) => ({ url: match[1], title: decodeEntities(match[2]) }));
+  const pages = [
+    "https://www.hotnigerianjobs.com/",
+    "https://www.hotnigerianjobs.com/hotjobs/1010513/hnjobs-recap-remote-workathome-job-opportunities.html",
+    "https://www.hotnigerianjobs.com/hotjobs/1010516/latest-graduate-management-trainee-job-recruitment.html",
+  ];
+  const listed = [];
+  for (const url of pages) {
+    try {
+      const html = await fetchText(url, { accept: "text/html" });
+      const pairs = [
+        ...html.matchAll(
+          /href=['"](https:\/\/www\.hotnigerianjobs\.com\/hotjobs\/\d+\/[^'"]+)['"][^>]*>([^<]+)</gi
+        ),
+      ];
+      for (const match of pairs) {
+        let title = decodeEntities(match[2]).trim();
+        if (!title || /^click here to view details$/i.test(title) || /^\(0 comments\)$/i.test(title) || /^apply now$/i.test(title)) {
+          title = decodeURIComponent(match[1].split("/").pop() || "")
+            .replace(/\.html$/i, "")
+            .replace(/-/g, " ");
+        }
+        listed.push({ url: match[1], title });
+      }
+    } catch {
+      // Skip a failed HotNigerianJobs page.
+    }
+  }
 
   const unique = [];
   const seen = new Set();
-  for (const item of pairs) {
-    if (seen.has(item.url)) continue;
+  for (const item of listed) {
+    if (seen.has(item.url) || RECAP_RE.test(item.title) || /hnjobs \(recap\)/i.test(item.title)) {
+      continue;
+    }
     seen.add(item.url);
     unique.push(item);
   }
 
   const likely = unique.filter(
     (item) =>
-      !RECAP_RE.test(item.title) &&
-      !/hnjobs \(recap\)/i.test(item.title) &&
-      /\b(remote|virtual|internship|intern|trainee|graduate|assistant|junior|work from home|wfh|coordinator)\b/i.test(
-        item.title
+      /\b(remote|virtual|internship|intern|trainee|graduate|assistant|junior|work from home|wfh|coordinator|customer|support|data entry)\b/i.test(
+        `${item.title} ${item.url}`
       )
   );
-  const pool = likely.slice(0, 20);
 
-  const details = await mapPool(pool, 3, async (item) => {
+  const details = await mapPool(likely.slice(0, 40), 3, async (item) => {
     try {
-      await sleep(150);
+      await sleep(120);
       const page = await fetchText(item.url, {
         timeout: DETAIL_TIMEOUT_MS,
         accept: "text/html",
@@ -1051,18 +1169,29 @@ async function fetchHotNigerianJobs() {
         (page.match(/class="jobdetails_left_col"([\s\S]*?)(?:jobdetails_right_col|footerbox)/i) ||
           [])[1] || page;
       const text = stripHtml(left);
-      const remote = REMOTE_RE.test(`${item.title}\n${text}`);
-      if (!remote) return null;
+      const remoteEvidence = /\b(work from home|wfh|fully remote|remote job|remote role|\(remote\)|virtual assistant|telecommut)/i;
+      if (!remoteEvidence.test(`${item.title}\n${item.url}\n${text}`)) return null;
+      if (/\blocation:\s*(?!.*remote)[^\n]{0,40}(port harcourt|abuja|ibadan|kano|enugu|kaduna)/i.test(text)) {
+        return null;
+      }
       if (/\babuja\b/i.test(text) && !/\b(lagos|remote|work from home)\b/i.test(text)) return null;
+      const pageTitle =
+        decodeEntities((page.match(/<h1[^>]*>[\s\S]*?<a[^>]*>([^<]+)<\/a>/i) || [])[1] || "") ||
+        item.title;
       const company =
-        item.title.replace(/\s+Job Recruitment.*$/i, "").replace(/\s+\(.*Positions\)\s*$/i, "").trim() ||
-        "Unknown company";
+        pageTitle
+          .replace(/\s+Job Recruitment.*$/i, "")
+          .replace(/\s+at\s+.+$/i, "")
+          .replace(/\s+\(.*Positions\)\s*$/i, "")
+          .trim() || "Unknown company";
       return {
         source: "hotnigerianjobs",
         sourceIsRemoteBoard: false,
         remote: true,
-        title: item.title.replace(/\s+Job Recruitment.*$/i, "").trim() || item.title,
-        company,
+        title: pageTitle.replace(/\s+Job Recruitment.*$/i, "").trim() || pageTitle,
+        company: / at /i.test(pageTitle)
+          ? (pageTitle.split(/\s+-\s+/).slice(-1)[0] || company).trim()
+          : company,
         url: item.url,
         location: /lagos/i.test(text) ? "Lagos, Nigeria" : "Nigeria",
         description: text.slice(0, 8000),
@@ -1096,20 +1225,7 @@ const FETCHERS = [
 
 function watStamp(date = new Date()) {
   const wat = new Date(date.getTime() + 60 * 60 * 1000);
-  const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const day = wat.getUTCDate();
   const month = months[wat.getUTCMonth()];
   const year = wat.getUTCFullYear();
@@ -1164,6 +1280,8 @@ async function main() {
   }
 
   const jobs = dedupe(results.flatMap((result) => result.jobs)).sort((a, b) => {
+    const scope = (SCOPE_RANK[a.locationScope] ?? 9) - (SCOPE_RANK[b.locationScope] ?? 9);
+    if (scope !== 0) return scope;
     return new Date(b.postedAt) - new Date(a.postedAt);
   });
 

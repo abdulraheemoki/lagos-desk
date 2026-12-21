@@ -83,6 +83,71 @@ function contactLines(job) {
   return lines;
 }
 
+function digitsOnly(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+
+function googleContactSearchUrl(company) {
+  const query = `"${company}" (email OR contact OR HR OR WhatsApp)`;
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+}
+
+function linkedInCompanySearchUrl(company) {
+  return `https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(company)}`;
+}
+
+function renderContactActions(job) {
+  const emails = job.contacts?.emails || [];
+  const whatsapp = job.contacts?.whatsapp || [];
+  const phones = job.contacts?.phones || [];
+  const blocks = [];
+
+  emails.forEach((email) => {
+    blocks.push(`
+      <div class="contact-row">
+        <p>Email: ${escapeHtml(email)}</p>
+        <div class="contact-actions">
+          <a class="btn btn-secondary" href="mailto:${escapeHtml(email)}">Email</a>
+          <button type="button" class="btn btn-secondary copy-contact" data-contact="${escapeHtml(email)}">Copy contact</button>
+        </div>
+      </div>
+    `);
+  });
+
+  const phoneSet = [...new Set([...whatsapp, ...phones])];
+  phoneSet.forEach((phone) => {
+    const digits = digitsOnly(phone);
+    const wa = digits.length >= 10 ? `https://wa.me/${digits}` : "";
+    blocks.push(`
+      <div class="contact-row">
+        <p>${whatsapp.includes(phone) ? "WhatsApp" : "Phone"}: ${escapeHtml(phone)}</p>
+        <div class="contact-actions">
+          ${wa ? `<a class="btn btn-secondary" href="${escapeHtml(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
+          <button type="button" class="btn btn-secondary copy-contact" data-contact="${escapeHtml(phone)}">Copy contact</button>
+        </div>
+      </div>
+    `);
+  });
+
+  return blocks.join("");
+}
+
+function renderLookupLinks(job) {
+  const company = job.company || "";
+  const website = job.companyUrl && /^https?:\/\//i.test(job.companyUrl) ? job.companyUrl : "";
+  return `
+    <div class="lookup-links">
+      <a class="btn btn-secondary" href="${escapeHtml(googleContactSearchUrl(company))}" target="_blank" rel="noopener noreferrer">Search email &amp; WhatsApp on Google</a>
+      <a class="btn btn-secondary" href="${escapeHtml(linkedInCompanySearchUrl(company))}" target="_blank" rel="noopener noreferrer">Find on LinkedIn</a>
+      ${
+        website
+          ? `<a class="btn btn-secondary" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">Company website</a>`
+          : ""
+      }
+    </div>
+  `;
+}
+
 function jobPrompt(job) {
   const contacts = contactLines(job);
   return [
@@ -103,6 +168,29 @@ function jobPrompt(job) {
     `Posted: ${formatPosted(job.postedAt)}`,
     `Source: ${job.source}`,
     `Salary: ${job.salary || "Not listed"}`,
+    `Original listing: ${job.url}`,
+    `Contact: ${contacts.length ? contacts.join("; ") : "No direct email or WhatsApp listed — apply via the job link"}`,
+    "",
+    "Full job description",
+    job.description || "No description was provided by the source.",
+  ].join("\n");
+}
+
+function pitchPrompt(job) {
+  const contacts = contactLines(job);
+  return [
+    "I am a final-year university student in Lagos, Nigeria applying remotely for this role.",
+    "",
+    "Use ONLY true facts from my CV. Do not invent experience, tools, employers, grades, or results. I will paste my CV after this prompt.",
+    "",
+    "Please draft:",
+    "1. A short, punchy, human-sounding cold/application email pitch with a sharp subject line. No generic AI openers. Pitch me as a remote final-year student in Lagos using only true facts from my CV.",
+    "2. A concise, natural WhatsApp message pitch I can send directly to the employer or HR for this exact role.",
+    "",
+    "Job details",
+    `Title: ${job.title}`,
+    `Company: ${job.company}`,
+    `Location scope: ${job.locationScope}`,
     `Original listing: ${job.url}`,
     `Contact: ${contacts.length ? contacts.join("; ") : "No direct email or WhatsApp listed — apply via the job link"}`,
     "",
@@ -198,16 +286,25 @@ function openDrawer(id) {
       <div><strong>Salary:</strong> ${escapeHtml(job.salary || "Not listed")}</div>
     </div>
     <p><a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Open original listing</a></p>
+    <div class="actions apply-steps">
+      <button type="button" class="btn btn-primary" id="copy-prompt">Copy JD + ChatGPT Prompt</button>
+      <button type="button" class="btn btn-secondary" id="copy-pitch">Copy Email &amp; WhatsApp Pitch Prompt</button>
+      <a class="btn btn-apply" id="apply-now" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Apply now</a>
+    </div>
     <div class="contact-box">
       <h3>Contact details</h3>
-      <p>${
+      ${
         contacts.length
-          ? contacts.map((line) => escapeHtml(line)).join("<br />")
-          : "No direct email or WhatsApp listed — apply via the job link"
-      }</p>
+          ? renderContactActions(job)
+          : "<p>No direct email or WhatsApp listed — apply via the job link</p>"
+      }
+      <button type="button" class="btn btn-secondary" id="get-contacts">Get employer contacts</button>
+      <div class="lookup-panel" id="lookup-panel" hidden>
+        <p>These links search for this employer. They do not invent an email or phone number.</p>
+        ${renderLookupLinks(job)}
+      </div>
     </div>
     <div class="actions">
-      <button type="button" class="btn btn-primary" id="copy-prompt">Copy JD + ChatGPT Prompt</button>
       <button type="button" class="btn btn-secondary" id="copy-jd">Copy JD only</button>
       <button type="button" class="btn btn-secondary" id="save-job">${saved.has(job.id) ? "Saved" : "Save"}</button>
       <button type="button" class="btn btn-secondary" id="apply-job">${applied.has(job.id) ? "Applied" : "Mark applied"}</button>
@@ -222,6 +319,22 @@ function openDrawer(id) {
 
   document.getElementById("copy-prompt").addEventListener("click", async (event) => {
     await copyText(jobPrompt(job), event.currentTarget);
+  });
+  document.getElementById("copy-pitch").addEventListener("click", async (event) => {
+    await copyText(pitchPrompt(job), event.currentTarget);
+  });
+  document.getElementById("get-contacts").addEventListener("click", () => {
+    const panel = document.getElementById("lookup-panel");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    document.getElementById("get-contacts").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("get-contacts").setAttribute("aria-expanded", "false");
+  document.getElementById("get-contacts").setAttribute("aria-controls", "lookup-panel");
+  els.drawerBody.querySelectorAll(".copy-contact").forEach((button) => {
+    button.addEventListener("click", async (event) => {
+      await copyText(event.currentTarget.getAttribute("data-contact") || "", event.currentTarget);
+    });
   });
   document.getElementById("copy-jd").addEventListener("click", async (event) => {
     await copyText(job.description || "", event.currentTarget);
@@ -300,8 +413,8 @@ els.list.addEventListener("click", (event) => {
   if (card) openDrawer(card.getAttribute("data-id"));
 });
 
-["input", "change"].forEach((eventName) => {
-  els.search.addEventListener(eventName, renderList);
+els.search.addEventListener("input", renderList);
+["change"].forEach((eventName) => {
   els.location.addEventListener(eventName, renderList);
   els.category.addEventListener(eventName, renderList);
   els.training.addEventListener(eventName, renderList);

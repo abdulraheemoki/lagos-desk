@@ -276,7 +276,9 @@ select {
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
+  white-space: normal;
   cursor: pointer;
 }
 
@@ -287,6 +289,12 @@ select {
 
 .btn-primary:hover {
   background: var(--teal-dark);
+}
+
+.btn-apply {
+  background: #fff;
+  color: var(--teal-dark);
+  border-color: var(--teal);
 }
 
 .btn-secondary {
@@ -370,6 +378,33 @@ select {
   background: #f8fbfc;
 }
 
+.contact-row {
+  margin: 12px 0;
+}
+
+.contact-row p {
+  margin: 0 0 8px;
+}
+
+.contact-actions,
+.lookup-links {
+  display: grid;
+  gap: 8px;
+}
+
+.lookup-panel {
+  margin-top: 12px;
+}
+
+.lookup-panel p {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.apply-steps {
+  margin-bottom: 16px;
+}
+
 .jd-box {
   white-space: pre-wrap;
 }
@@ -409,7 +444,9 @@ select {
     grid-template-columns: 1fr 1fr;
   }
 
-  .actions .btn-primary {
-    grid-column: 1 / -1;
+  .apply-steps,
+  .contact-actions,
+  .lookup-links {
+    grid-template-columns: 1fr;
   }
 }
