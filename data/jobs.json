@@ -1,0 +1,574 @@
+{
+  "updatedAt": "2026-12-21T18:18:25.264Z",
+  "updatedAtWat": "21 Dec 2026, 19:18 WAT",
+  "sources": [
+    {
+      "id": "remotive",
+      "name": "Remotive",
+      "homepage": "https://remotive.com",
+      "ok": true,
+      "fetched": 13,
+      "kept": 1,
+      "ms": 112
+    },
+    {
+      "id": "jobicy",
+      "name": "Jobicy",
+      "homepage": "https://jobicy.com",
+      "ok": true,
+      "fetched": 314,
+      "kept": 0,
+      "ms": 694
+    },
+    {
+      "id": "arbeitnow",
+      "name": "Arbeitnow",
+      "homepage": "https://www.arbeitnow.com",
+      "ok": true,
+      "fetched": 900,
+      "kept": 0,
+      "ms": 676
+    },
+    {
+      "id": "remoteok",
+      "name": "Remote OK",
+      "homepage": "https://remoteok.com",
+      "ok": true,
+      "fetched": 99,
+      "kept": 0,
+      "ms": 504
+    },
+    {
+      "id": "himalayas",
+      "name": "Himalayas",
+      "homepage": "https://himalayas.app",
+      "ok": true,
+      "fetched": 192,
+      "kept": 6,
+      "ms": 413
+    },
+    {
+      "id": "wwr",
+      "name": "We Work Remotely",
+      "homepage": "https://weworkremotely.com",
+      "ok": true,
+      "fetched": 100,
+      "kept": 2,
+      "ms": 78
+    },
+    {
+      "id": "nomads",
+      "name": "Working Nomads",
+      "homepage": "https://www.workingnomads.com",
+      "ok": true,
+      "fetched": 38,
+      "kept": 0,
+      "ms": 95
+    },
+    {
+      "id": "myjobmag",
+      "name": "MyJobMag",
+      "homepage": "https://www.myjobmag.com",
+      "ok": true,
+      "fetched": 36,
+      "kept": 5,
+      "ms": 5742
+    },
+    {
+      "id": "jobberman",
+      "name": "Jobberman Nigeria",
+      "homepage": "https://www.jobberman.com",
+      "ok": true,
+      "fetched": 16,
+      "kept": 6,
+      "ms": 1740
+    },
+    {
+      "id": "hotnigerianjobs",
+      "name": "HotNigerianJobs",
+      "homepage": "https://www.hotnigerianjobs.com",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "ms": 1137
+    }
+  ],
+  "jobs": [
+    {
+      "id": "4f8cc43fd4515a8d",
+      "title": "Product Security Engineer - Junior+",
+      "company": "Banco Plata, S.A., Institución de Banca Múltiple",
+      "locationScope": "Worldwide Remote",
+      "locationLabel": "Worldwide",
+      "category": "Tech & Data",
+      "postedAt": "2026-12-21T14:47:06.000Z",
+      "source": "Himalayas",
+      "sourceId": "himalayas",
+      "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/product-security-engineer-junior?utm_source=api",
+      "salary": "",
+      "description": "We are looking for a Product Security Engineer to join our Product Security team. The Product Security team serves as the single point of contact for product security matters and owns security risks across Plata’s customer-facing products, including web applications, iOS and Android mobile applications, APIs, and customer-facing AI solutions. We focus on embedding security into the product development lifecycle, identifying risks early, and helping product teams deliver secure and reliable features. As a Product Security Engineer , you will work closely with Product, Engineering, Architecture, and Application Security teams to assess the security of new features, review technical designs, identify business logic vulnerabilities, and define practical security controls. You'll also contribute to the security of mobile applications and AI-powered products, develop reusable security requirements, and automate Product Security processes using modern technologies, including AI. Challenges that await you Reviewing incoming requests from product teams and determining the appropriate security review path — fast track, standard review, or mandatory security sign-off. Conducting security design and architecture reviews for new products, features, integrations, and significant changes to existing functionality. Performing threat modelling and identifying abuse cases in business logic, including user roles, permissions, financial transactions, payment flows, PII, KYC processes, administrative interfaces, APIs, and third-party integrations. Assessing authentication, authorisation, access control, and sensitive data handling mechanisms across customer-facing products. Evaluating the security of customer-facing AI and LLM-powered features and agents, including risks related to prompt injection, sensitive data exposure, and unauthorised actions. Defining practical security requirements and mitigation measures based on identified risks and business context. Ensuring that each identified security risk has a clearly assigned owner and agreed mitigation measures. Reviewing implementation evidence and verifying the effectiveness of security controls. Providing Go / Conditional Go / No-Go recommendations based on security assessments, residual risks, and the readiness of implemented controls. Working closely with product and engineering teams to prioritise, remediate, and validate the resolution of Application Security findings. Researching and evaluating mobile application protection mechanisms for iOS and Android. Participating in the evaluation, selection, and implementation of third-party security solutions. Preparing technical security questions and assessment criteria for vendors and external partners. Developing and maintaining Product Security Requirements and Knowledge Base articles based on security reviews and recurring findings. Automating Product Security workflows to improve review efficiency and consistency. Developing AI-powered self-service solutions that help product and engineering teams find answers to security questions using internal documentation. Building AI agents to support risk identification, consolidate security context, and provide a more comprehensive view of product security risks. Our technology stack Product Platforms & Applications Web applications and customer-facing services. iOS and Android mobile applications. APIs and third-party integrations. AI-powered products, Large Language Models (LLMs), and AI agents. Application & Product Security OWASP Top 10, OWASP API Security Top 10, and OWASP Mobile Top 10. Authentication, authorisation, and access control mechanisms. Threat modelling and business logic abuse case analysis. Mobile application protection technologies. Application security testing and vulnerability management solutions. AI & Automation Python for scripting and security process automation. LLMs and AI-powered automation tools. AI agents and knowledge-based self-service solutions. What makes you a great fit 1+ year of experience in Application Security, Product Security, Security Engineering, or software development with a strong focus on security. Good understanding of application security principles and common vulnerabilities in web applications, APIs, and mobile applications. Familiarity with OWASP security frameworks and recommendations for web, API, and mobile security. Solid understanding of authentication, authorisation, session management, and access control principles. Ability to analyse application architectures, data flows, integrations, and business processes from a security perspective. Ability to identify business logic vulnerabilities, potential abuse scenarios, and ways to bypass intended product behaviour. Understanding of threat modelling and security risk assessment principles. Ability to translate identified security risks into clear and actionable technical requirements. Ability to assess the implementation of security controls and evaluate remediation evidence. Strong analytical thinking, attention to detail, and curiosity about how complex systems can be misused. Ability to clearly communicate security risks and recommendations to both technical and non-technical stakeholders. Ability to collaborate effectively with product managers, software engineers, architects, and security specialists. Your bonus skills Experience in fintech, banking, payments, or another highly regulated industry. Experience with mobile application security on iOS or Android. Familiarity with mobile application protection technologies, including application shielding, obfuscation, anti-tampering, and runtime protection. Experience assessing security risks in AI-powered products, LLM applications, or AI agents. Knowledge of the OWASP Top 10 for LLM Applications. Experience with Python for security automation, scripting, and tool development. Experience building AI-powered tools or agents to automate security processes. Experience evaluating third-party security solutions and working with security vendors. Our ways of working Innovative Spirit — a commitment to creativity and groundbreaking solutions Honest Feedback — valuing open, transparent communication Supportive Team — a strong, collaborative community Celebrating Achievements — recognizing our wins together High-Tech Environment — a team full of smart and revolutionary people who dare to challenge the status quo of incumbent finances Our benefits Relocation support to one of our hubs — Georgia, Kazakhstan — with assistance for the employee and their family Flexible work from one of our offices or remote Healthcare Coverage Education Budget — Language lessons, professional training and certifications Wellness Budget — Mental health and fitness activity reimbursements Vacation Policy — Annual leave and paid sick leave as per applicable policies Originally posted on Himalayas",
+      "excerpt": "We are looking for a Product Security Engineer to join our Product Security team. The Product Security team serves as the single point of contact for product security matters and owns security risks across Plata’s customer-facing products, including web applications, iOS and Andr",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "Product-Security-Engineer",
+        "Application-Security-Engineer",
+        "Security-Engineer",
+        "Mobile-Security-Engineer"
+      ]
+    },
+    {
+      "id": "4e1f79a80730e024",
+      "title": "Email Mailbox Setup Assistant",
+      "company": "Octo Web Solutions",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-18T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/remote-email-mailbox-setup-assistant-task-based-pay-sales-commission-m0d7w6",
+      "salary": "",
+      "description": "Responsibilities: Complete the provided onboarding process. Create and configure professional work mailboxes by following our instructions. Connect each mailbox to our outreach system. Check that every mailbox is working correctly and passes verification. Keep all work-related account information secure. Remain contactable if assistance is required with a connected mailbox. Requirements: Access to a smartphone or computer. Reliable internet connection. Able to read and follow written English instructions. Basic knowledge of email and online accounts. Good attention to detail. Dependable and responsive. Remuneration and Earning Potential: Receive an NGN 2,000 start-up payment after your first two mailboxes have been completed, connected and approved. Earn NGN 36,000 commission for every qualifying sale attributed to one of your connected mailboxes. Based on our previous results, each active mailbox has generated an average of approximately one completed sale every six weeks. At that historical average, two active mailboxes could generate approximately NGN 72,000 in commission every six weeks. Your commission opportunity has no fixed expiry date. You can continue earning from a mailbox for as long as it remains active, connected, and compliant with our requirements. Mailbox setup payments are normally made within 48 hours of approval. Payments are made using one of our supported payment methods. Full commission, sales-attribution, and payment rules are provided before onboarding begins. Sales and earnings are not guaranteed. Results will vary between mailboxes. This is a flexible, task-based independent contractor opportunity and does not include a fixed monthly salary. Important Note: No degree or previous professional experience is required. Applicants will not be charged an application, onboarding, or training fee. You will never be asked to provide access to a personal email account. Required experience: 1 months.",
+      "excerpt": "Responsibilities: Complete the provided onboarding process. Create and configure professional work mailboxes by following our instructions. Connect each mailbox to our outreach system. Check that every mailbox is working correctly and passes verification. Keep all work-related ac",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "CONTRACTOR",
+        "No Experience"
+      ]
+    },
+    {
+      "id": "9c34ac154f26db75",
+      "title": "Social Media & Community Operations Coordinator",
+      "company": "Peridot Forte Solutions Consulting",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Remote, Nigeria",
+      "category": "Customer Support",
+      "postedAt": "2026-12-17T09:58:38.000Z",
+      "source": "MyJobMag",
+      "sourceId": "myjobmag",
+      "url": "https://www.myjobmag.com/job/social-media-and-community-operations-coordinator-peridot-forte-solutions-consulting",
+      "salary": "",
+      "description": "Location: Remote, Nigeria (Night Shift) Job Summary The successful candidate will be responsible for providing responsive customer support during the night shift, maintaining an active social media presence, managing the creator and UGC affiliate programme, and coordinating community newsletters and updates. The ideal candidate should be an excellent communicator who is comfortable working independently, responding to customers in real time, managing multiple digital platforms, and maintaining a consistent and engaging online presence. Responsibilities: Develop, create, schedule, and publish daily social media content across relevant platforms in line with the brand\\'s communication strategy and tone of voice. Monitor social media platforms, respond to comments, messages, and mentions, and engage with followers to build an active community. Monitor brand mentions, customer feedback, and relevant conversations across social media platforms and share key insights with the team. Identify social media trends, content opportunities, and platform-specific strategies to increase the brand\\'s online presence and audience engagement. Track and report social media performance, including reach, engagement, follower growth, and content effectiveness. Collaborate with the team to develop digital campaigns, promotional content, and brand communications. Provide timely customer support through live chat, email, and social media, resolve customer enquiries and issues, and maintain a positive customer experience. Handle customer information responsibly while maintaining strict data privacy and confidentiality standards. Recruit, engage, and manage relationships with travel creators for the company\\'s UGC and affiliate programmes, including coordinating agreed perks and eSIM data allowances. Track creator activities, affiliate promotional codes, and programme performance, and identify opportunities to grow the creator and UGC community. Write and schedule community newsletters, product announcements, travel offers, and other customer updates. Support the communication of new products, promotions, and relevant travel-related information to the community. Maintain accurate records of customer interactions, social media activities, creator partnerships, affiliate activities, and community communications. Collaborate with team members to identify recurring customer issues, improve operations and customer experience, and provide regular updates on relevant activities and performance. Requirements: First degree in any related field. 1&ndash;2 years&rsquo; experience in customer support, social media, or affiliate marketing. Availability for a dedicated night shift schedule (with potential day/night rotations in the future). Excellent written English and copywriting skills. Reliable remote workspace with stable high-speed internet and power backup. Proficiency with digital communication, social media, email, and other relevant online tools.",
+      "excerpt": "Location: Remote, Nigeria (Night Shift) Job Summary The successful candidate will be responsible for providing responsive customer support during the night shift, maintaining an active social media presence, managing the creator and UGC affiliate programme, and coordinating commu",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": []
+    },
+    {
+      "id": "7cc4fd4c4dedbc33",
+      "title": "Remote Market Mentor (Training)",
+      "company": "Acera",
+      "locationScope": "Worldwide Remote",
+      "locationLabel": "Anywhere in the World",
+      "category": "Tech & Data",
+      "postedAt": "2026-12-16T09:40:00.000Z",
+      "source": "We Work Remotely",
+      "sourceId": "wwr",
+      "url": "https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training",
+      "salary": "",
+      "description": "Headquarters: Populierestraat 18/A,9550Herzele URL: https://aceragri.com Application Link: https://aceragri.com/careers/defimaketmentor1 ACERA is a company operating in the field of digital assets and financial markets, specializing in decentralized finance (DeFi), blockchain technology, and market analysis. We are looking for a DeFi Market Mentor to guide, support, and help onboard newcomers and junior analysts in market research, network analysis, and the assessment of decentralized trading opportunities. This position is open to motivated candidates—even without prior professional experience—who have a strong interest in digital asset markets, are eager to understand the fundamentals of blockchain technology, and approach learning and guidance in a disciplined, structured manner. As a DeFi Mentor, you will help develop ACERA’s team on decentralized markets by sharing knowledge, reviewing basic workflows, and promoting strong habits around efficiency and risk awareness. Working alongside DeFi engineers, researchers, and newcomers, you will help team members learn how to use ACERA’s infrastructure and market connectivity tools. Previous experience working with cryptocurrencies, DeFi protocols, or mentoring is an advantage, but not required—we provide structured onboarding and training from day one. Main Responsibilities Guide and support newcomers in monitoring decentralized financial markets, digital assets, and trading activity across relevant blockchain networks. Help team members learn how to analyze token prices, trading volumes, liquidity conditions, and market movements. Assist with the study of decentralized exchanges (DEXs), DeFi protocols, and opportunities in emerging markets. Review basic assessments of potential trading opportunities using market data, technical indicators, and on-chain analytics. Help the team monitor liquidity pools, trading pairs, and changes in protocol activity effectively. Support the implementation and monitoring of trading workflows in accordance with internal procedures and risk parameters. Review records of trading activity, market observations, and performance metrics, providing helpful feedback. Guide junior specialists in preparing regular market research reports and sharing results with the team. Follow and share updates on the development of blockchain technology, DeFi protocols, and the digital assets ecosystem as a whole. Requirements Strong interest in cryptocurrency markets and the concepts of decentralized finance. Willingness to learn about decentralized exchanges, crypto wallets, liquidity pools, and smart contracts. Ability to work with market data, trading charts, and basic financial information—and explain things clearly to others. Analytical mindset, patience, and good communication skills. Attention to detail and a responsible approach to financial risks. Ability to work independently and interact effectively with team members in a remote environment. Good command of written and spoken English. What We Offer Estimated earnings ranging from $44,000 to $56,000 per year. A remote work format. Full onboarding and training, making this role accessible even without prior experience. The opportunity to develop leadership and mentoring skills in decentralized finance and digital asset markets. Collaboration with professionals, engineers, and researchers in the digital assets space. Access to relevant analytical tools and resources for market research and training. A professional environment focused on analytical thinking, responsible decision-making, and continuous development. Equal Opportunity Statement ACERA is proud to provide equal opportunities to all employees. We do not tolerate discrimination based on any legally protected characteristics, such as race, religion, skin colour, nationality, sexual orientation, gender, gender identity, gender expression, or age. We adhere to the principle of meritocracy: all aspects of hiring, promotion, and performance evaluation are based on the needs of the business, as well as individual merits and competencies. To apply: https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
+      "excerpt": "Headquarters: Populierestraat 18/A,9550Herzele URL: https://aceragri.com Application Link: https://aceragri.com/careers/defimaketmentor1 ACERA is a company operating in the field of digital assets and financial markets, specializing in decentralized finance (DeFi), blockchain tec",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": true,
+      "tags": [
+        "Management and Finance",
+        "Full-Time",
+        "Cryptocurrency"
+      ]
+    },
+    {
+      "id": "cd9cdcb9aeb4a2bd",
+      "title": "Executive Assistant (Admin & Social Media)",
+      "company": "Greenplace Healthcare",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Remote, Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-16T07:26:48.000Z",
+      "source": "MyJobMag",
+      "sourceId": "myjobmag",
+      "url": "https://www.myjobmag.com/job/executive-assistant-admin-and-social-media-greenplace-healthcare",
+      "salary": "₦200,000&ndash;₦250,000 per month",
+      "description": "Salary: ₦200,000&ndash;₦250,000 per month About the role We are looking for one organised, proactive Executive Assistant to support a director. This is a varied role for someone who can switch between careful administration and creative social media, handle sensitive information discreetly, and keep on top of a busy inbox and diary. Key responsibilities Admin support: inbox triage, drafting replies, diary/meeting support, filing, spreadsheets, data entry, following up tasks Client enquiry support: logging enquiries, sending standard information, chasing documents, updating records accurately Social media & content creation: planning/posting content, drafting captions/blogs, creating graphics, editing short-form and long-form videos, engaging with comments/messages, tracking performance Partnerships: handling partnership enquiries, outreach, follow-ups and relationship admin Website/blog support: uploading posts, checking pages, using images correctly Office support: preparing documents, forms and reports, liaising with team/suppliers We work in a fast-paced, high-performance environment. We need an A+ player who is ready to win, ready to learn, and ready to go above and beyond. About you Excellent written English and attention to detail Able to use AI agents and LLM Confident with email, spreadsheets, Google Drive/Docs and social media platforms Discreet and professional &ndash; you will handle confidential client/healthcare information Proactive, reliable, able to prioritise and work independently Experience in admin, PA support, healthcare, fertility, transport or social media is an advantage",
+      "excerpt": "Salary: ₦200,000&ndash;₦250,000 per month About the role We are looking for one organised, proactive Executive Assistant to support a director. This is a varied role for someone who can switch between careful administration and creative social media, handle sensitive information ",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": []
+    },
+    {
+      "id": "f4ad6886841b7b1d",
+      "title": "Human Resources Assistant",
+      "company": "Black Wall Street",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Remote, Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-15T11:02:23.000Z",
+      "source": "MyJobMag",
+      "sourceId": "myjobmag",
+      "url": "https://www.myjobmag.com/job/human-resources-assistant-black-wall-street-1",
+      "salary": "N615,000 per month.",
+      "description": "About the Role We invite qualified individuals to work as Human Resources Assistants under approved HR Agency Partners, supporting the recruitment, onboarding and ongoing management of CEO Forum Professionals across Pan-African Job Centers. A central responsibility is managing professionals&rsquo; participation on the revolutionary task bar, helping them identify suitable tasks, submit bids, meet delivery deadlines and remain active on the platform. HR Assistants also conduct online presentations and guide prospective professionals through registration, training and onboarding. Key Responsibilities Onboard at least five CEO Forum Professionals weekly until the target of 90 is completed, guiding them through registration, orientation and required training. Conduct Zoom presentations to introduce the CEO Forum opportunity and recruit prospective professionals. Track each professional&rsquo;s progress towards onboarding two Ordinary Members. Manage assigned professionals and their task bar participation, helping them find suitable tasks, submit bids and deliver work on time. Monitor activity, follow up with inactive professionals and coordinate with the HR Agency Partner to resolve delays and support requests. Maintain accurate onboarding and task bar records, and continue managing professionals after completing the recruitment target. Requirements Candidates should possess an HND / B.Sc / M.Sc Degree with 1 year work experience. Required Skills and Capabilities: Strong verbal and written communication skills. Basic digital literacy and confidence using mobile apps and online platforms. Ability to organise and deliver Zoom presentations. Ability to recruit, guide and support professionals. Strong organisation, task tracking, follow-up and record-keeping skills. Ability to work remotely, coordinate multiple priorities and meet performance targets. Successful applicants must complete the required training, assessments and certification before beginning their assigned duties. Compensation and Benefits Salary: N615,000 per month. Performance based Monthly compensation: $450, comprising basic pay and bonuses. Training and certification: Receive the training and certification required to perform your recruitment, onboarding and task bar management responsibilities. Digital work support: Access the Black Wall Street digital platform, approved work materials and Zoom meeting support.",
+      "excerpt": "About the Role We invite qualified individuals to work as Human Resources Assistants under approved HR Agency Partners, supporting the recruitment, onboarding and ongoing management of CEO Forum Professionals across Pan-African Job Centers. A central responsibility is managing pr",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": []
+    },
+    {
+      "id": "c7d66959659bd016",
+      "title": "Virtual Assistant",
+      "company": "Qualis Business Support Services Ltd",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Remote, Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-15T07:48:38.000Z",
+      "source": "MyJobMag",
+      "sourceId": "myjobmag",
+      "url": "https://www.myjobmag.com/job/virtual-assistant-qualis-business-support-services-ltd",
+      "salary": "",
+      "description": "Job Summary We are seeking to hire a Virtual Assistant, who will provide provides administrative, operational, programme and communications support to help both organizations function effectively. The role includes managing schedules, coordinating programmes and events, supporting volunteers, maintaining records, handling routine communications and ensuring agreed tasks are completed. Responsibilities Administration & Executive Support: Manage calendars, appointments, meetings and scheduling. Prepare meeting invitations, agendas, minutes and action items. Maintain task trackers, monitor deadlines and follow up on outstanding actions. Prepare and format documents, correspondence, reports and presentations. Programme & Project Coordination: Maintain programme calendars, timelines and implementation trackers. Coordinate tasks and information among leaders, facilitators, volunteers and participants Events & Conference Coordination: Prepare event plans, checklists, schedules and running orders. Coordinate registrations, invitations and event communications. Communications & Digital Support: Draft and schedule emails, newsletters, announcements and routine updates. Maintain separate communications and content calendars for each organization. Support social media scheduling and prepare basic graphics using Canva. Gather photographs, stories and programme updates for approved communications. Records & Reporting: Maintain separate filing systems, databases and records for each organization. Organize policies, templates, programme documents and administrative records. Maintain registration, attendance, volunteer, event and stakeholder records. Financial & Resource Administration: Maintain records of approved budgets and event or programme expenses. Organize receipts, invoices and supporting payment documentation. Update expense, procurement and resource trackers. Required Bachelor&rsquo;s degree or equivalent in Mass Communication or English studies. At least two years of experience in virtual assistance, administration, operations or programme coordination. Demonstrated ability to coordinate schedules, events, communications and records. Strong written and verbal communication skills and proficiency with digital tools and platforms: Microsoft Office, Google Workspace, Canva, Zoom or Google Meet, social media and scheduling tools, project management platforms such as Trello, Asana or ClickUp, and cloud-based file systems. Experience with email marketing, website platforms, registration systems or CRM tools is an advantage. Must have completed NYSC.",
+      "excerpt": "Job Summary We are seeking to hire a Virtual Assistant, who will provide provides administrative, operational, programme and communications support to help both organizations function effectively. The role includes managing schedules, coordinating programmes and events, supportin",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": []
+    },
+    {
+      "id": "25b62cb00f7626e5",
+      "title": "Social Media Virtual Assistant",
+      "company": "King And Sky Beauty Ltd",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/social-media-virtual-assistant-6qzw8j",
+      "salary": "NGN 250,000–400,000 / month",
+      "description": "Responsibilities: Social Media and Content Creation: Plan and maintain a weekly content calendar for each clinic across Instagram and TikTok. Edit raw clinic footage into Reels and TikToks with strong opening hooks, clear subtitles and clean edits. Create still-image content as well as videos, including branded feed posts, carousels, Stories, promotional graphics, price lists and before-and-after layouts using client photos. Write captions in our brands voice, using relevant local search terms and clear booking instructions. Give clinic staff simple filming and photography briefs, follow up for missing content, and organise photos and footage by clinic and service. Schedule and publish posts and use approved wording for treatment claims. Help coordinate model calls, promotions and creator visits. Track what was posted and what generated enquiries. Client Enquiries and Bookings: Monitor Instagram DMs, comments and WhatsApp during agreed hours. Reply using the correct prices, policies and booking information for the clinic. Ask clients for their preferred day and time, check availability with the clinic team, and guide them through the booking process. Keep a record of enquiries, confirmed appointments and clients who need a follow-up. Send approved appointment, aftercare and review messages when assigned. Pass clinical questions to the relevant practitioner or nurse and flag complaints to the manager. Day-to-Day Clinic Operations: Pass messages and updates between the owner, clinic managers and staff. Keep track of who needs to respond and follow up until there’s a clear answer or next step. Keep a shared task tracker up to date with staff meeting actions, shift cover requests, outstanding supplier quotes and other deadlines. Research suppliers, products, services and local providers for either clinic. Present the options with prices, availability, delivery costs and lead times so the owner can make a decision quickly. Contact vendors by email or WhatsApp to request quotes, check stock, confirm minimum order quantities and delivery terms, and follow up on samples or outstanding orders. Prepare short updates for the owner covering bookings, upcoming content, open vendor enquiries and anything that needs a decision or approval. Requirements: Experience managing social media for a business, with examples of short-form videos you edited and still graphics you designed. Confidence using Canva, CapCut or a similar editor, Instagram, TikTok, WhatsApp Business and shared spreadsheets. Strong written English and the ability to switch between a friendly client reply, a clear staff handover and a professional supplier email. Good research skills and the confidence to contact vendors, ask the right questions and compare quotes. Reliable follow-through. You can handle tasks across two clinics, keep people updated and chase outstanding replies without daily reminders. Experience in aesthetics, beauty, wellness or another appointment-based business is desirable. Location: Remote Working Hours : 9:00AM-5:00PM WAT Remuneration: NGN 200,000-300,000 Monthly (depending on experience) How to Apply: Send your CV, two videos you personally edited, two still-image designs you created, and your availability and pay expectations. Required experience: 24 months.",
+      "excerpt": "Responsibilities: Social Media and Content Creation: Plan and maintain a weekly content calendar for each clinic across Instagram and TikTok. Edit raw clinic footage into Reels and TikToks with strong opening hooks, clear subtitles and clean edits. Create still-image content as w",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "FULL_TIME",
+        "Entry level"
+      ]
+    },
+    {
+      "id": "69d962332a3b5258",
+      "title": "Graduate Trainee Programme 2027 (Remote, Nigeria)",
+      "company": "Christhill Children School",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-13T05:35:49.000Z",
+      "source": "Himalayas",
+      "sourceId": "himalayas",
+      "url": "https://himalayas.app/companies/christhill-children-school/jobs/graduate-trainee-programme-2027-remote-nigeria?utm_source=api",
+      "salary": "NGN 150,000–200,000 / monthly",
+      "description": "This is a remote position. Start your career with Naijatutors Konnect (NTK). We train you, then we hire the best. Naijatutors Konnect connects Nigerian tutors with diaspora families in the UK, US, Canada, the UAE, Australia and Europe, teaching children aged 4 to 16 online. We are growing fast, and we are building our next team from graduates we train ourselves. About the programme 4 weeks of paid, full-time, structured training , fully remote, starting Monday 4 January 2027 . You will learn how a modern education business really runs: how families join, how classes are booked and rescheduled, how support tickets are handled, how invoices and payments work, and how we use data and automation to serve families quickly. You will practise on real-life scenarios, shadow live shifts and be assessed every week. At the end, the strongest trainees will be offered full-time roles in one of five teams: Client Support (Customer Service), Student Services (Sales), Finance, Data Management or Marketing . Where you are placed depends on how you perform in training. What you will do after placement Client Support (Customer Service): resolve parent and tutor requests on WhatsApp and Zoho Desk, handle reschedules and class issues, and keep families happy. Student Services (Sales): turn enquiries into enrolled learners. You will follow up new families, run intake chats, explain our programmes and prices, get families signed up and onboarded, and look after them through their first months. Finance: issue and check invoices, follow up payments and keep accurate records across our billing systems. Data Management: keep class, learner and tutor records accurate, run checks and reports, and spot problems before they reach families. Marketing: create content and campaigns that reach diaspora parents on social media, email and WhatsApp, and track what brings in new families. Minimum requirements A first degree (BSc/BA) with at least Second Class Upper (2:1) , or an HND with at least Upper Credit . Graduated in 2022 or later . NYSC completed , or an exemption certificate. Based in Nigeria, with your own laptop, stable internet and power backup . Available full time for the 4-week programme from 4 January 2027. Willing to work a shift rota after training, including some evenings and weekends (our families are in the UK and North America). What will make you stand out Excellent written English. You will write to parents abroad every day, so clarity, tone and accuracy matter. Comfort with numbers and spreadsheets (Excel or Google Sheets). Experience dealing with customers or the public: NYSC PPA, part-time work, volunteering, campus leadership or running a small business. You learn new software quickly and stay calm and organised under pressure. For Finance: a degree in Accounting, Economics, Finance or a numerate subject. For Data Management: Statistics, Computer Science, Mathematics or a related subject, or strong spreadsheet skills. For Marketing: strong writing and examples of social media, design or content work (any discipline). All disciplines are welcome for Client Support (Customer Service) and Student Services (Sales). What you get A monthly stipend of ₦150,000 during the 4-week programme. Hands-on training in the tools international businesses use: Zoho Desk, Zoho CRM, MeritHub, billing systems and automation. A full-time role at ₦200,000 a month for trainees who meet the standard and are confirmed after training, with a clear path to grow. Remote work with an international client base. Weekly coaching and feedback from the NTK leadership team. How to apply Upload your CV. Answer the short screening questions, including a written reply to a parent and a quick numbers question. These count the most, so take your time and write your own answers. You must complete the screening questions within 48 hours of applying. Applications without completed answers will not be considered. Applications close Saturday 19 December 2026 . Shortlisted candidates will take an online assessment between 21 and 23 December 2026. Only complete applications will be considered. Applicants who don't meet the minimum requirements will not be shortlisted. Requirements Benefits Originally posted on Himalayas",
+      "excerpt": "This is a remote position. Start your career with Naijatutors Konnect (NTK). We train you, then we hire the best. Naijatutors Konnect connects Nigerian tutors with diaspora families in the UK, US, Canada, the UAE, Australia and Europe, teaching children aged 4 to 16 online. We ar",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": true,
+      "tags": [
+        "Graduate-Trainee",
+        "Customer-Support-Specialist",
+        "Sales",
+        "Finance-Assistant",
+        "Data-Management-Analyst"
+      ]
+    },
+    {
+      "id": "33e6cb0ae6bc7d4a",
+      "title": "Remote Office Assistant",
+      "company": "Coalition Technologies",
+      "locationScope": "Worldwide Remote",
+      "locationLabel": "Worldwide",
+      "category": "Admin & VA",
+      "postedAt": "2026-12-11T20:18:13.000Z",
+      "source": "Remotive",
+      "sourceId": "remotive",
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "salary": "$35,3k- $52k",
+      "description": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow within a fast-paced remote work environment. As an Office Assistant, you will help support daily administrative operations, assist with entry-level bookkeeping, organize client documents, support internal reporting, and help maintain accurate company records. This position offers strong growth potential for the right candidate, including opportunities for advancement within the Accounting team or other departments. We are looking for talented and diligent candidates who perform well on our skills assessments. Strong skills test performance may be considered even if a candidate does not meet every preferred experience or educational background requirement. Why Join Coalition Technologies? Coalition Technologies is committed to delivering high-quality work for our clients while providing our team with a fun, thriving, innovative, and growth-focused work environment. We offer: 100% remote work with a company that has supported remote team members for more than a decade Competitive profit-sharing bonus plan, with up to 50% of company profits paid to full-time employees each month Competitive Paid Time Off plan that supports work-life balance Subsidized gym memberships Medical, dental, vision, and life insurance packages for eligible US-based team members International Health Insurance Reimbursement Program for eligible international team members Device upgrade and learning reimbursement programs Career development plans with clearly defined goals and rewards Additional job-specific incentives and bonuses Office Assistant Responsibilities As an Office Assistant, your duties will include: Answering phones and emails Completing entry-level bookkeeping tasks, including recording expenses, organizing receipts, and maintaining transaction records Resolving billing issues with clients and internal team members Providing account access, usage reports, data analysis, and other ad hoc support for team members Supporting quality assurance checks for internal and client-facing reports Organizing new client contracts, creating invoices, and processing client payments Contributing to internal database maintenance, upkeep, and data entry Researching, ordering, and distributing company-wide gifts two to three times per year Organizing company events, competitions, and special projects throughout the year Facilitating company holiday calendars, time-off calendars, and schedule variation calendars Required Skills and Qualifications The ideal candidate will have: Willingness to learn, grow, and collaborate with the team and company as a whole Excellent verbal and written communication skills High level of discretion, ethics, and trustworthiness Strong attention to detail and organizational skills Ability to support administrative, bookkeeping, billing, reporting, and data entry tasks Innovative thinking and willingness to challenge existing methods when improvement is possible Availability to work 40 hours per week, Monday through Friday, 9:00 a.m. to 6:00 p.m. Pacific Time Reliable remote workspace with a fast computer, quality internet, camera, microphone, and speakers Preferred Skills The following experience is preferred but not required: Intermediate spreadsheet skills Experience with bookkeeping or financial record keeping Experience with Google Sheets, Microsoft Excel, QuickBooks Online, and Google Workspace Experience supporting billing, invoicing, reporting, data entry, or administrative operations Remote Work Environment Coalition Technologies is a fully remote company. Our team works remotely with the support of time tracking software, structured communication, and a company culture designed to help remote team members succeed. We have supported remote team members for more than a decade and welcome qualified applicants from around the world. Growth Opportunity This position offers a strong opportunity for growth. Successful Office Assistants at Coalition Technologies have advanced quickly and earned promotions within the Accounting team and across other departments. Compensation For candidates located in California, New York, Washington, and Colorado, the starting base pay for this position ranges from $15 to $25 per hour. Compensation may vary based on factors such as experience, qualifications, skills test performance, geographic location, and seniority of the position offered. For candidates outside of California, New York, Washington, and Colorado, compensation may fall outside the listed range.",
+      "excerpt": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, disc",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "CSS",
+        "excel",
+        "frontend",
+        "git",
+        "html",
+        "illustrator",
+        "magento",
+        "photoshop",
+        "php",
+        "shopify",
+        "wordpress",
+        "MySQL"
+      ]
+    },
+    {
+      "id": "dde577b9d21d487c",
+      "title": "Chat Support Specialist",
+      "company": "Vbuzz Marketing",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Customer Support",
+      "postedAt": "2026-12-11T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/chat-support-specialist-8mnr4p",
+      "salary": "USD 1,000–1,500 / month",
+      "description": "Responsibilities: Cover live chat and inboxes during your shift Welcome new members and keep conversations useful and engaging Answer questions and follow up so members stay subscribed Hit quality and performance targets set by the team. Requirements: Clear written English Fast typing and reliable attendance Comfortable with commission-based work Customer support, sales chat, or inbox management experience is a plus Benefits: 5–10% commission Retention bonuses when members renew Regular competitions with cash and prizes Extra pay for top performers Remuneration: $ 1,000–1,500 Monthly Work Schedule: 6 days per week, 8 hours per day EST shift of either 1:00 PM – 9:00 PM, 9:00 PM – 5:00 AM, or 5:00 AM – 1:00 PM Required experience: 1 months.",
+      "excerpt": "Responsibilities: Cover live chat and inboxes during your shift Welcome new members and keep conversations useful and engaging Answer questions and follow up so members stay subscribed Hit quality and performance targets set by the team. Requirements: Clear written English Fast t",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "FULL_TIME",
+        "Entry level"
+      ]
+    },
+    {
+      "id": "169a83a532fc6076",
+      "title": "Counsellor",
+      "company": "Ms Access Specialist Llc",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Sales & Ops",
+      "postedAt": "2026-12-09T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/remote-counsellor-guidance-client-support-m0dkmg",
+      "salary": "USD 100–150 / month",
+      "description": "Responsibilities: Conduct structured 1-on-1 counselling and support sessions via Teams, Google Meet, or chat. Prepare documentation, videos, select YouTube videos, and assign reading. Assess client needs and provide practical, evidence-based guidance and coping strategies. Maintain accurate and organized session notes and follow-up logs. Requirements: Bachelor’s degree (B.Ed., B.Sc.(Ed.), or B.Sc.) in Guidance and Counselling, Psychology, Social Work, or a related field. Completed NYSC discharge or exemption certificate. At least 1–2 years of experience in counselling, student advisory, mental health support, or pastoral/community care. Membership or registration with CASSON (Counselling Association of Nigeria), CPCN (Counselling Practitioners Council of Nigeria), or CICN (Chartered Institute of Counseling in Nigeria) is an advantage. Reliable laptop, stable internet connection, and a quiet, private space for virtual sessions. Fluent spoken and written English with strong active listening skills. Schedule & Compensation: Hours: 40 hours per week Remuneration: $ 75 – $150 Monthly, commensurate with experience and weekly availability. Required experience: 12 months.",
+      "excerpt": "Responsibilities: Conduct structured 1-on-1 counselling and support sessions via Teams, Google Meet, or chat. Prepare documentation, videos, select YouTube videos, and assign reading. Assess client needs and provide practical, evidence-based guidance and coping strategies. Mainta",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "FULL_TIME",
+        "Entry level"
+      ]
+    },
+    {
+      "id": "ac23fa1f2d47a426",
+      "title": "Remote Stock & Options Trader: Firm-Funded Account + Coaching (Profit Share)",
+      "company": "Maverick Trading",
+      "locationScope": "Worldwide Remote",
+      "locationLabel": "Anywhere in the World",
+      "category": "Tech & Data",
+      "postedAt": "2026-12-08T21:12:32.000Z",
+      "source": "We Work Remotely",
+      "sourceId": "wwr",
+      "url": "https://weworkremotely.com/remote-jobs/maverick-trading-remote-stock-options-trader-firm-funded-account-coaching-profit-share",
+      "salary": "",
+      "description": "Headquarters: Salt Lake City, UT, USA URL: http://mavericktrading.com Since 1997, Maverick has funded and coached traders, and our coaches and staff are traders themselves. We know the drawdowns, the discipline and the doubt because we've lived them. Here you'll get coaching from people who trade, not from a sales team. Trade firm capital in US stocks and equity options, fully remote, during US market hours. Please read first: This is an independent-contractor trading role paid only by a performance-tiered share of net trading profits. There is no base salary or hourly wage. It is not sales, analyst or client-facing work. What you'll do Trade firm-funded equity and options accounts following an approved written trading plan Stay inside risk rules (position sizing, defined-risk structures, max drawdown limits) Evaluate setups using technical and fundamental factors, including earnings cycles, implied volatility and overall market conditions Build and refine your plan with an assigned coach, and keep a trade journal with performance reports Join coaching sessions, trade reviews and team calls Complete our training and evaluation program before trading full capital What we're looking for Working knowledge of technical analysis (structure, support/resistance, common indicators) Options basics: calls, puts, spreads, and how implied volatility affects pricing A repeatable process you can follow in volatile markets Comfort with remote work, written reporting and direct coaching feedback Strong English, to follow our training materials and coaching Reliable high-speed internet and a dedicated workspace during US market hours Prior stock or options experience preferred; structured training is provided. TradingView or Interactive Brokers TWS is a plus. If you've ever blown a plan and learned from it, that's the kind of trader we want to hear from. How it works: Apply, then complete a short online trader assessment. Full contract terms and risk parameters are reviewed during the interview process. To apply: https://weworkremotely.com/remote-jobs/maverick-trading-remote-stock-options-trader-firm-funded-account-coaching-profit-share?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
+      "excerpt": "Headquarters: Salt Lake City, UT, USA URL: http://mavericktrading.com Since 1997, Maverick has funded and coached traders, and our coaches and staff are traders themselves. We know the drawdowns, the discipline and the doubt because we've lived them. Here you'll get coaching from",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": true,
+      "tags": [
+        "Management and Finance",
+        "Contract"
+      ]
+    },
+    {
+      "id": "845c011c0f8f1504",
+      "title": "Sales Closer",
+      "company": "Altior Essentials",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Sales & Ops",
+      "postedAt": "2026-12-04T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/sales-closer-6qzzz6",
+      "salary": "NGN 70,000–150,000 / month",
+      "description": "Responsibilities: Contact prospective customers who have expressed interest in the company's products through calls, WhatsApp and other communication channels Convert leads and inquiries into confirmed orders using effective sales and closing techniques Follow up with prospective customers to address concerns, overcome objections and secure purchases. Explain product features, benefits, pricing and payment-on-delivery processes to potential customers. Maintain accurate records of customer interactions, confirmed orders and sales activities. Ensure customer details and delivery information are accurately captured and verified before order confirmation. Build and maintain positive relationships with customers to encourage repeat purchases and referrals. Consistently meet and exceed assigned sales targets. Requirements: Proven experience in sales, telemarketing, telesales or e-commerce sales. Demonstrable sales results, with the ability to provide verifiable performance metrics. Excellent verbal communication, negotiation and persuasion skills. Strong customer engagement and objection-handling abilities. Ability to work independently, manage time effectively and meet sales targets. Good knowledge of WhatsApp, telephone sales and basic CRM tools. Must have a stable internet connection and a quiet, dedicated workspace at home. Must be available to work the full schedule, including Saturdays. Must be willing to resume within 1–2 weeks. Important Application Information: Please read carefully before applying: This is a full-time, remote position. Working hours are Monday to Saturday, 8:00 AM – 6:00 PM (WAT). Applicants must be comfortable with the stated remuneration and work schedule. Candidates must have verifiable sales experience and be able to demonstrate measurable results. Only candidates who can resume within 1–2 weeks should apply. The application process takes approximately 15–20 minutes. Applicants are expected to provide complete and specific responses. Incomplete or vague applications may not be considered. If you have a strong sales background, enjoy closing deals, and thrive in a target-driven environment, we encourage you to apply. Remuneration: NGN 80,000, Monthly Required experience: 24 months.",
+      "excerpt": "Responsibilities: Contact prospective customers who have expressed interest in the company's products through calls, WhatsApp and other communication channels Convert leads and inquiries into confirmed orders using effective sales and closing techniques Follow up with prospective",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "FULL_TIME",
+        "Entry level"
+      ]
+    },
+    {
+      "id": "0dd9774b5e1c88c7",
+      "title": "Africa Language AI Specialist",
+      "company": "Datalens Africa",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Algeria, Angola, Benin, Botswana, British Indian Ocean Territory, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Côte d'Ivoire, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Mauritius, Mayotte, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, Réunion, Saint Helena, Ascension and Tristan da Cunha, Sao Tome and Principe, Senegal, Seychelles, Sierra Leone, Somalia, South Africa, South Sudan, Sudan, Tanzania, Togo, Tunisia, Uganda, Western Sahara, Zambia, Zimbabwe",
+      "category": "Marketing & Social",
+      "postedAt": "2026-12-02T16:51:28.000Z",
+      "source": "Himalayas",
+      "sourceId": "himalayas",
+      "url": "https://himalayas.app/companies/datalens-africa/jobs/africa-language-ai-specialist?utm_source=api",
+      "salary": "USD 10–20 / hourly",
+      "description": "🚀 Your language is valuable. Get paid for it. 🚀 The world's most powerful AI systems still can't properly understand the languages spoken across Africa. We're changing that, and we need fluent speakers to do it. 📌 About DataLens Africa At DataLens Africa , we build the high-quality language data that teaches AI to read, write, reason, and respond in African languages. We work with machine learning researchers, global health organisations, telcos, and foundation model companies who need data that reflects how people actually speak. 🎯 Your Role as a Data Annotation Specialist As an Africa Language AI Specialist , you'll earn by putting your native or fluent language knowledge to work, no prior tech experience required. Create, translate, and transcribe text in the African language(s) you're fluent in Rate and rank AI model responses to help models learn what \"good\" sounds like in your language Review and validate content for accuracy, tone, and cultural context Flag the nuances — idioms, dialect, context — that AI systems routinely miss (For experienced specialists) Quality-check the work of other contributors 🛠 What We’re Looking For Native or fluent speaker of one or more supported African languages (see below) Strong reading and writing ability in that language Good attention to detail and a careful, consistent approach Reliable internet access and a smartphone or laptop No prior experience required for entry-level work Bonus: background in translation, linguistics, teaching, journalism, or content writing 🌟 Why Join DataLens Africa? Earn from your language : get paid per project, with work matched to the languages you speak Work flexibly : remote, on your own schedule, from anywhere in Africa, on a laptop or smartphone Build real AI skills : gain hands-on experience in data annotation and AI evaluation, a fast-growing global field Grow with us : strong contributors move into QA reviewer and project lead roles Do work that matters : help build AI that finally understands your community 👉 What African Languages are needed? West Africa: Yoruba · Hausa · Igbo · Pidgin (Nigerian) · Wolof · Twi · Ewe · Fula · Bambara · Mandinka · Moore · Kanuri · Temne · Krio · Serer East Africa: Swahili · Amharic · Somali · Kinyarwanda · Luganda · Tigrinya · Oromo · Kikuyu · Dinka · Afar · Luo · Malagasy Southern Africa Zulu · Xhosa · Sesotho · Chichewa · Shona · Setswana · Sepedi · Xitsonga · Siswati · Tshivenda · Ndebele Central Africa: Lingala · Kikongo · Tshiluba · Sango · Ewondo North Africa: Tamazight · Darija · Hassaniya Originally posted on Himalayas",
+      "excerpt": "🚀 Your language is valuable. Get paid for it. 🚀 The world's most powerful AI systems still can't properly understand the languages spoken across Africa. We're changing that, and we need fluent speakers to do it. 📌 About DataLens Africa At DataLens Africa , we build the high-qu",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "Data-Annotator",
+        "Language-Specialist",
+        "Translator",
+        "Transcriptionist",
+        "African-Language-Specialist",
+        "Language-AI-Specialist",
+        "AI-Language-Specialist",
+        "AI-Training",
+        "African-Language-Expert",
+        "African-Languages-Linguist",
+        "African-Language-Linguist"
+      ]
+    },
+    {
+      "id": "64229891ebb947c0",
+      "title": "Graduate Trainee",
+      "company": "Sapphital",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Marketing & Social",
+      "postedAt": "2026-12-01T16:58:27.000Z",
+      "source": "Himalayas",
+      "sourceId": "himalayas",
+      "url": "https://himalayas.app/companies/sapphital/jobs/graduate-trainee?utm_source=api",
+      "salary": "",
+      "description": "This is a remote position. Job description Sapphital Learning is launching a second stream of our Graduate Training Academy class of 2020/2021. This 9-week intensive program is for creative and innovative Nigerians between the ages of 18 and 24 who desire to learn and work within the creative and digital space. Successful Graduates will be given the opportunity to join Sapphital . We are looking to train and employ young people to possess diverse skills. We are seeking candidates who possess the following: A digital mindset, consistent drive to learn and improve on existing skills, desire to learn Animation (of course!), commitment to excellence, innovativeness and creativity, ability to learn fast, focus, and self-discipline. Candidate who scale through the first stage of our recruitment process will: undergo a 9-week practical training on Animation and other soft and technical skills create 2 major Project works during the training period take a major exam that will determine his/her retention in the company. Upon retention, you will required to: use software and other techniques to produce animations. listen to feedback and alter animations to better suit the client or in-house needs. ensure that the final product aligns with the needs of the client and is delivered on time use creativity and artistic techniques to tell stories or provide information in visual form. research industry trends and developments, adapt and learn new applications accordingly Requirements Job requirements Good Knowledge/use of Microsoft office tools Interest in becoming an Animator Great time management and problem-solving skills Knowledge of the following would be an added advantage: Graphics Design Adobe Premiere Pro Adobe After Effect Adobe Illustrator Adobe Photoshop Note: Candidate must be between 18-24 years and can be a high school or university graduate. If you have completed your Masters but are still within the age limit and interested in becoming a GT Animator with us, you can apply too. Originally posted on Himalayas",
+      "excerpt": "This is a remote position. Job description Sapphital Learning is launching a second stream of our Graduate Training Academy class of 2020/2021. This 9-week intensive program is for creative and innovative Nigerians between the ages of 18 and 24 who desire to learn and work within",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": true,
+      "tags": [
+        "Animation",
+        "Graduate-Trainee",
+        "Animator",
+        "Motion-Graphics-Designer",
+        "Video-Editor",
+        "Graduate-Trainee-Programs",
+        "Technical-Graduate-Trainee",
+        "Graduate-Management-Trainee",
+        "Trainee",
+        "Trainee-Position",
+        "Trainee-Role",
+        "Trainee-Program"
+      ]
+    },
+    {
+      "id": "e4fbb9436bc6a2a5",
+      "title": "Nigeria - Sales Development Representative",
+      "company": "PrismTeck",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Marketing & Social",
+      "postedAt": "2026-11-30T17:02:07.000Z",
+      "source": "Himalayas",
+      "sourceId": "himalayas",
+      "url": "https://himalayas.app/companies/prismteck/jobs/nigeria-sales-development-representative?utm_source=api",
+      "salary": "",
+      "description": "This is a remote position. Kindly double check, your email & phone number are correct while uploading resume, otherwise our team will not be able to reach out. Salary Range: ₦336,500 to ₦432,600 Nigerian Naira (NGN) (Non-Negotiable) Experience – Entry Level Role PrismTeck Headquarter: Richmond BC, Canada Campaign – Cold Calls, Email Marketing, Research Degree – BBA / MBA graduates or equivalent business degree Location –100% Work from Home Time – 6:00 Am - 2:00 Pm (Pacific Time Zone) What You'll Do? Research & identify potential B2B leads using LinkedIn extensions, ChatGPT, Google, and online platforms Plan and execute Go-to-Market strategies Initiate cold calls and emails to qualify leads and set meetings Draft SDR outreach scripts and maintain CRM entries Assist with proposals, presentations, and follow-up reports Collaborate with internal teams and support North American BD reps Requirements Degree – BBA / MBA graduates or equivalent business degree Understanding of B2B cold calling / email marketing / Research Fluent in English communication (written + spoken) Proficient in Microsoft Office & CRM platforms Detail-oriented, organized, and performance-driven Comfortable working remotely on Canadian time zone. Have your own laptop, high-speed internet, and a quiet workspace for 5 days working a week. Applicants must have an active Whatsapp Account and App installed. Performance Expectations: First Month Daily Expectations – Training, Research, Outreach & Reporting: ·Research 15 target companies and 25–30 leads (Approx. 2.5 hours) ·Send 40–50 outbound emails (Approx. 1.5 hours) ·Make 50 outbound calls (Approx. 1 hour) ·Send LinkedIn connection requests and outreach messages (Approx. 1 hour) ·Attend team meetings and training sessions (Approx. 1 hour) ·Complete CRM updates, reporting, and analysis (Approx. 30 minutes) · Break (30 minutes) Second Month – All Above + Meetings: Continue all first-month activities on daily basis Book and attend qualified prospect meetings Third Month – All Above + Opportunities: ​ Continue all previous responsibilities on daily basis Generate and manage qualified opportunities Note: As per requirements, it can vary. Benefits Paid Vacation Days + Official Canadian Holidays More Paid Leaves: Sick leaves, Bereavement, Maternity, Paternity, Wedding Leaves included Health Benefits Plan + Expense Reimbursement Benefits Commission & Bonus Structure Work directly with International Clients Attend International Conferences Clear career growth opportunities City-Wise Team Meetups & Trips Annual Employee Conference Annual Increments & Promotions based on performances Employee of Quarter Rewards Health & Fitness Challenges Special Occasion Celebrations such as New Year & Eid In-house focused training provided, whether you are a fresh candidate or experienced Originally posted on Himalayas",
+      "excerpt": "This is a remote position. Kindly double check, your email & phone number are correct while uploading resume, otherwise our team will not be able to reach out. Salary Range: ₦336,500 to ₦432,600 Nigerian Naira (NGN) (Non-Negotiable) Experience – Entry Level Role PrismTeck Headqua",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": true,
+      "tags": [
+        "Sales-Development-Representative",
+        "Business-Development-Representative",
+        "SDR",
+        "B2B-Sales-Representative",
+        "Lead-Generation-Specialist"
+      ]
+    },
+    {
+      "id": "b4493ea0ac6e6b9d",
+      "title": "Administrative and Technical Assistant",
+      "company": "Ms Access Specialist Llc",
+      "locationScope": "Lagos / Nigeria Remote",
+      "locationLabel": "Nigeria",
+      "category": "Admin & VA",
+      "postedAt": "2026-11-26T00:00:00.000Z",
+      "source": "Jobberman Nigeria",
+      "sourceId": "jobberman",
+      "url": "https://www.jobberman.com/listings/remote-administrative-technical-assistant-hybrid-7j9xjg",
+      "salary": "NGN 250,000–400,000 / month",
+      "description": "Responsibilities: Technical Support & Database Quality Assurance: Conduct quality assurance testing on Microsoft Access database applications to identify, document, and report software bugs. Assist with the design and improvement of database forms and reports to ensure functionality and user-friendly interfaces. Support database development activities involving Microsoft Access and other related technologies. Identify technical issues and communicate findings for resolution. Participate in continuous technical training to develop proficiency in Microsoft Access, SQL Server, Python, WinForms, and AI-assisted workflows. Submit a weekly learning summary every Friday, documenting completed training and acquired knowledge. Administrative & Executive Support: Manage the founder's business and personal calendars, schedule appointments, and coordinate meetings. Handle daily administrative tasks, documentation, and correspondence. Organise and maintain digital records and other administrative information. Coordinate appointments and follow up with relevant individuals to ensure timely completion of assigned tasks. Provide administrative support for special projects and other operational activities. Adapt to changing priorities and handle additional responsibilities as required. Personal Assistance & Logistics Coordination: Coordinate personal errands and logistics for the founder remotely in Panama. Arrange transportation, including booking taxis and coordinating dispatch services. Manage food delivery orders and liaise with local service providers. Use AI translation tools to communicate effectively with Spanish-speaking service providers. Follow up on requests and ensure that personal arrangements are completed as instructed. Communication: Manage business correspondence through WhatsApp and email. Convert internal instructions into clear, professional, and courteous messages for clients, vendors, and other external stakeholders. Respond to routine enquiries and escalate issues requiring further attention. Schedule and publish business updates and content on LinkedIn. Maintain professional communication and ensure timely follow-up on outstanding correspondence. Requirements: Minimum of 2 years of relevant technical, administrative, or executive support experience. A minimum of an OND in Computer Science, Information Technology, Business Administration, or a related discipline. Demonstrated experience in administrative coordination, technical support, database management, or a similar role. Technical & Digital Skills: Advanced proficiency in Microsoft Excel, including formulas, data manipulation, and formatting. Strong general computer literacy and the ability to navigate different software applications. Basic understanding of database applications, particularly Microsoft Access. Ability and willingness to learn SQL Server, Python, WinForms, and other technical tools. Familiarity with AI tools such as ChatGPT, Gemini, and Claude. Ability to use AI-powered translation tools to facilitate Spanish-to-English communication. Excellent written and spoken English. Strong email and business communication skills. Ability to communicate professionally with clients, vendors, and other stakeholders. Ability to receive direct, task-focused feedback professionally and respond constructively. Good interpersonal skills, emotional intelligence, and the ability to handle different communication styles. Ability to translate internal instructions into diplomatic and professional external communication. Personal Attributes & Work Style: Highly organised, detail-oriented, and proactive. Strong sense of ownership and accountability. Ability to multitask and manage competing priorities. Adaptable and comfortable handling both technical and administrative responsibilities. Ability to work independently with minimal supervision. Strong problem-solving skills and willingness to learn. Reliable, disciplined, and able to maintain consistent availability during assigned working hours. Home Office Infrastructure & Equipment: Primary Internet: Reliable, high-speed fibre broadband connection. Backup Internet: Active 4G/5G mobile hotspot (MiFi) on a separate telecommunications network. Backup Power: Functional inverter or generator capable of powering a laptop and internet router throughout the assigned shift . Hardware: A reliable, modern laptop with a functional webcam and microphone. Work Environment: A suitable home working environment that supports consistent online availability and productivity. Work Schedule & Availability: Working Hours: 48 hours per week, comprising 40 hours of core operations and 8 hours of paid professional development. Daily Availability: 2:00 PM – 11:00 PM Nigeria time (8:00 AM – 5:00 PM Panama time). Break: One-hour unpaid break. Remuneration: $ 150–$250, payable in USD. Payment Method: Electronic payment made personally by the employer. Professional Development: Eight paid hours weekly dedicated to self-paced technical learning. Selection Process: Successful applicants will undergo a one-week paid trial to assess: Internet and backup power reliability. Written and spoken English communication. Ability to use translation tools effectively. Technical aptitude and ability to learn new software. Reliability and availability during the evening shift. General administrative and task-management abilities. Candidates who successfully complete the trial will proceed to a three-month probationary period. Important: Applicants must be based in Nigeria and have the required internet connectivity, backup power, and equipment to support the assigned working hours. Required experience: 24 months.",
+      "excerpt": "Responsibilities: Technical Support & Database Quality Assurance: Conduct quality assurance testing on Microsoft Access database applications to identify, document, and report software bugs. Assist with the design and improvement of database forms and reports to ensure functional",
+      "contacts": {
+        "emails": [],
+        "phones": [],
+        "whatsapp": []
+      },
+      "trainingOrNoExp": false,
+      "tags": [
+        "FULL_TIME",
+        "Entry level"
+      ]
+    }
+  ]
+}

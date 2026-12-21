@@ -1,0 +1,60 @@
+name: Refresh jobs
+
+on:
+  schedule:
+    - cron: "0 6,18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch live jobs
+        run: node scripts/fetch-jobs.mjs
+
+      - name: Commit updated jobs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          if git diff --cached --quiet; then
+            echo "jobs.json unchanged"
+          else
+            git commit -m "Refresh live Lagos-eligible jobs [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Deploy static site to gh-pages
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/lagos-desk-site
+          mkdir -p /tmp/lagos-desk-site/data
+          cp index.html 404.html styles.css app.js /tmp/lagos-desk-site/
+          cp data/jobs.json /tmp/lagos-desk-site/data/jobs.json
+          touch /tmp/lagos-desk-site/.nojekyll
+          cd /tmp/lagos-desk-site
+          git init
+          git checkout -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Deploy Lagos Desk"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin gh-pages

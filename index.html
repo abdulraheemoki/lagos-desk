@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lagos Desk — Remote entry-level jobs you can do from Lagos</title>
+    <meta
+      name="description"
+      content="Live remote entry-level jobs that someone in Lagos, Nigeria can genuinely do. Updated daily."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4c5c'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='Georgia'>L</text></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#jobs">Skip to jobs</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div>
+          <p class="brand">Lagos Desk</p>
+          <h1>Remote entry-level jobs you can do from Lagos</h1>
+          <p class="lede">
+            Live listings filtered for Lagos eligibility and beginner-friendly roles.
+            No account needed.
+          </p>
+        </div>
+        <dl class="stats" aria-live="polite">
+          <div>
+            <dt>Live jobs</dt>
+            <dd id="job-count">—</dd>
+          </div>
+          <div>
+            <dt>Last updated (WAT)</dt>
+            <dd id="updated-at">Loading…</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="wrap" id="jobs">
+      <form class="filters" id="filters" aria-label="Filter jobs">
+        <label class="field">
+          <span>Search</span>
+          <input
+            id="search"
+            name="search"
+            type="search"
+            placeholder="Title, company, or skill"
+            autocomplete="off"
+          />
+        </label>
+        <label class="field">
+          <span>Location scope</span>
+          <select id="location" name="location">
+            <option value="all">All Lagos-eligible</option>
+            <option value="Lagos / Nigeria Remote">Lagos / Nigeria Remote</option>
+            <option value="Africa / EMEA Remote">Africa / EMEA Remote</option>
+            <option value="Worldwide Remote">Worldwide Remote</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="category" name="category">
+            <option value="all">All</option>
+            <option value="Admin & VA">Admin &amp; VA</option>
+            <option value="Customer Support">Customer Support</option>
+            <option value="Marketing & Social">Marketing &amp; Social</option>
+            <option value="Writing & Content">Writing &amp; Content</option>
+            <option value="Design & Media">Design &amp; Media</option>
+            <option value="Tech & Data">Tech &amp; Data</option>
+            <option value="Sales & Ops">Sales &amp; Ops</option>
+          </select>
+        </label>
+        <fieldset class="checks">
+          <legend>Show only</legend>
+          <label class="check">
+            <input id="training" type="checkbox" />
+            <span>Training or no experience only</span>
+          </label>
+          <label class="check">
+            <input id="today" type="checkbox" />
+            <span>New today</span>
+          </label>
+          <label class="check">
+            <input id="saved" type="checkbox" />
+            <span>Saved or applied</span>
+          </label>
+        </fieldset>
+      </form>
+
+      <p class="result-line" id="result-line" aria-live="polite"></p>
+      <section id="job-list" class="job-list" aria-label="Job listings"></section>
+      <section id="empty-state" class="empty-state" hidden>
+        <h2>No jobs match these filters</h2>
+        <p>
+          Try clearing search, location, or category. New Lagos-eligible roles are
+          pulled twice a day.
+        </p>
+        <button type="button" class="btn btn-secondary" id="reset-filters">
+          Clear filters
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Lagos Desk republishes public job listings and links back to the original
+          source. Always apply on the original listing.
+        </p>
+        <p class="source-links" id="source-links"></p>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+    >
+      <div class="drawer-bar">
+        <button type="button" class="btn btn-secondary" id="close-drawer">Close</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
