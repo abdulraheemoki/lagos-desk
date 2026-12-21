@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T18:18:25.264Z",
-  "updatedAtWat": "21 Dec 2026, 19:18 WAT",
+  "updatedAt": "2026-12-21T18:23:23.280Z",
+  "updatedAtWat": "21 Dec 2026, 19:23 WAT",
   "sources": [
     {
       "id": "remotive",
@@ -9,7 +9,7 @@
       "ok": true,
       "fetched": 13,
       "kept": 1,
-      "ms": 112
+      "ms": 141
     },
     {
       "id": "jobicy",
@@ -18,7 +18,7 @@
       "ok": true,
       "fetched": 314,
       "kept": 0,
-      "ms": 694
+      "ms": 1032
     },
     {
       "id": "arbeitnow",
@@ -27,7 +27,7 @@
       "ok": true,
       "fetched": 900,
       "kept": 0,
-      "ms": 676
+      "ms": 428
     },
     {
       "id": "remoteok",
@@ -36,7 +36,7 @@
       "ok": true,
       "fetched": 99,
       "kept": 0,
-      "ms": 504
+      "ms": 515
     },
     {
       "id": "himalayas",
@@ -45,7 +45,7 @@
       "ok": true,
       "fetched": 192,
       "kept": 6,
-      "ms": 413
+      "ms": 1182
     },
     {
       "id": "wwr",
@@ -54,7 +54,7 @@
       "ok": true,
       "fetched": 100,
       "kept": 2,
-      "ms": 78
+      "ms": 87
     },
     {
       "id": "nomads",
@@ -63,7 +63,7 @@
       "ok": true,
       "fetched": 38,
       "kept": 0,
-      "ms": 95
+      "ms": 566
     },
     {
       "id": "myjobmag",
@@ -72,7 +72,7 @@
       "ok": true,
       "fetched": 36,
       "kept": 5,
-      "ms": 5742
+      "ms": 4272
     },
     {
       "id": "jobberman",
@@ -81,7 +81,7 @@
       "ok": true,
       "fetched": 16,
       "kept": 6,
-      "ms": 1740
+      "ms": 2388
     },
     {
       "id": "hotnigerianjobs",
@@ -90,7 +90,7 @@
       "ok": true,
       "fetched": 0,
       "kept": 0,
-      "ms": 1137
+      "ms": 1616
     }
   ],
   "jobs": [
